@@ -1,0 +1,26 @@
+=== Challenge 24: packet-fingerprint ===
+Operator: ALYA KZ | Class: B03
+Host: kali | 2026-12-17 11:50:05 +0800
+
+# Capturing two connections to 192.168.56.102 on eth1
+
+$ curl -s -o /dev/null -w 'HTTP %{http_code}\n' http://192.168.56.102/
+HTTP 200
+
+$ sudo nmap -sS -p80 192.168.56.102
+Starting Nmap 7.993 ( https://nmap.org ) at 2026-12-17 11:50 +0800
+Nmap scan report for 192.168.56.102 (192.168.56.102)
+Host is up (0.00079s latency).
+
+PORT   STATE SERVICE
+80/tcp open  http
+MAC Address: 08:00:27:BA:D4:48 (Oracle VirtualBox virtual NIC)
+
+Nmap done: 1 IP address (1 host up) scanned in 2.15 seconds
+
+$ tshark -r evidence/pcap/C24.pcap -Y 'ip.src==192.168.56.102 && tcp.flags.syn==1 && tcp.flags.ack==1' -T fields -E header=y -e frame.number -e ip.src -e ip.ttl -e tcp.window_size_value -e tcp.options.mss_val -e tcp.options.timestamp.tsval
+frame.number	ip.src	ip.ttl	tcp.window_size_value	tcp.options.mss_val	tcp.options.timestamp.tsval
+2	192.168.56.102	64	5792	1460	148853
+12	192.168.56.102	64	5840	1460	
+
+# Now open evidence/pcap/C24.pcap in Wireshark for the screenshot.

@@ -1,0 +1,13 @@
+=== Challenge 7: smtp-vrfy ===
+Operator: ALYA KZ | Class: B03
+Host: kali | 2026-12-17 11:44:24 +0800
+
+$ (sleep 3; for c in 'HELO lab.local' 'VRFY root' 'VRFY msfadmin' 'VRFY nosuchuser123' 'EXPN admin' 'QUIT'; do printf '%s\r\n' "$c"; sleep 1; done) | nc -nv -w 8 192.168.56.102 25
+(UNKNOWN) [192.168.56.102] 25 (smtp) open
+220 metasploitable.localdomain ESMTP Postfix (Ubuntu)
+250 metasploitable.localdomain
+252 2.0.0 root
+252 2.0.0 msfadmin
+550 5.1.1 <nosuchuser123>: Recipient address rejected: User unknown in local recipient table
+502 5.5.2 Error: command not recognized
+221 2.0.0 Bye

@@ -1,0 +1,90 @@
+=== Challenge 17: os-detection ===
+Operator: ALYA KZ | Class: B03
+Host: kali | 2026-12-17 13:00:24 +0800
+
+$ sudo nmap -O --osscan-guess 192.168.56.102
+Starting Nmap 7.993 ( https://nmap.org ) at 2026-12-17 13:00 +0800
+Nmap scan report for 192.168.56.102 (192.168.56.102)
+Host is up (0.0011s latency).
+Not shown: 977 closed tcp ports (reset)
+PORT     STATE SERVICE
+21/tcp   open  ftp
+22/tcp   open  ssh
+23/tcp   open  telnet
+25/tcp   open  smtp
+53/tcp   open  domain
+80/tcp   open  http
+111/tcp  open  rpcbind
+139/tcp  open  netbios-ssn
+445/tcp  open  microsoft-ds
+512/tcp  open  exec
+513/tcp  open  login
+514/tcp  open  shell
+1099/tcp open  rmiregistry
+1524/tcp open  ingreslock
+2049/tcp open  nfs
+2121/tcp open  ccproxy-ftp
+3306/tcp open  mysql
+5432/tcp open  postgresql
+5900/tcp open  vnc
+6000/tcp open  X11
+6667/tcp open  irc
+8009/tcp open  ajp13
+8180/tcp open  unknown
+MAC Address: 08:00:27:BA:D4:48 (Oracle VirtualBox virtual NIC)
+Device type: general purpose|WAP|switch|webcam|media device|VoIP phone
+Running (JUST GUESSING): Linux 2.6.X|2.4.X (97%), Linksys embedded (95%), Extreme Networks ExtremeXOS 15.X|12.X (94%), AXIS embedded (94%), LifeSize embedded (93%), ShoreTel embedded (93%)
+OS CPE: cpe:/o:linux:linux_kernel:2.6 cpe:/h:linksys:wrv54g cpe:/o:extremenetworks:extremexos:15.3 cpe:/o:extremenetworks:extremexos:12.5.1 cpe:/o:linux:linux_kernel:2.4 cpe:/h:shoretel:8800
+Aggressive OS guesses: Linux 2.6.9 - 2.6.33 (97%), Linux 2.6.22 (97%), Linux 2.6.22 - 2.6.23 (97%), Linksys WRV54G WAP (95%), Linux 2.6.19 - 2.6.36 (94%), Linux 2.6.31 (94%), Linux 2.6.9 - 2.6.24 (94%), Linux 2.6.9 - 2.6.30 (94%), Linux 2.6.13 - 2.6.32 (94%), Extreme Networks ExtremeXOS 12.5.1 or 15.3 (94%)
+No exact OS matches for host (If you know what OS is running on it, see https://nmap.org/submit/ ).
+TCP/IP fingerprint:
+OS:SCAN(V=7.993%E=4%D=12/17%OT=21%CT=1%CU=43047%PV=Y%DS=1%DC=D%G=Y%M=080027
+OS:%TM=6B236C76%P=x86_64-pc-linux-gnu)SEQ(SP=C2%GCD=1%ISR=C9%TI=Z%CI=Z%TS=7
+OS:)SEQ(SP=C7%GCD=1%ISR=CA%TI=Z%CI=Z%TS=7)SEQ(SP=C9%GCD=1%ISR=CE%TI=Z%CI=Z%
+OS:II=I%TS=7)SEQ(SP=CA%GCD=1%ISR=CD%TI=Z%CI=Z%TS=7)SEQ(SP=CC%GCD=1%ISR=D2%T
+OS:I=Z%CI=Z%TS=7)OPS(O1=M5B4ST11NW5%O2=M5B4ST11NW5%O3=M5B4NNT11NW5%O4=M5B4S
+OS:T11NW5%O5=M5B4ST11NW5%O6=M5B4ST11)WIN(W1=16A0%W2=16A0%W3=16A0%W4=16A0%W5
+OS:=16A0%W6=16A0)ECN(R=Y%DF=Y%T=40%W=16D0%O=M5B4NNSNW5%CC=N%Q=)T1(R=Y%DF=Y%
+OS:T=40%S=O%A=S+%F=AS%RD=0%Q=)T2(R=N)T3(R=Y%DF=Y%T=40%W=16A0%S=O%A=S+%F=AS%
+OS:O=M5B4ST11NW5%RD=0%Q=)T4(R=Y%DF=Y%T=40%W=0%S=A%A=Z%F=R%O=%RD=B1C2A1A3%Q=
+OS:)T5(R=Y%DF=Y%T=40%W=0%S=Z%A=S+%F=AR%O=%RD=B1C2A1A3%Q=)T6(R=Y%DF=Y%T=40%W
+OS:=0%S=A%A=Z%F=R%O=%RD=B1C2A1A3%Q=)T7(R=Y%DF=Y%T=40%W=0%S=Z%A=S+%F=AR%O=%R
+OS:D=B1C2A1A3%Q=)U1(R=Y%DF=N%T=40%IPL=164%UN=0%RIPL=G%RID=G%RIPCK=G%RUCK=G%
+OS:RUD=G)IE(R=N)IE(R=Y%DFI=N%T=40%CD=S)
+
+Network Distance: 1 hop
+
+OS detection performed. Please report any incorrect results at https://nmap.org/submit/ .
+Nmap done: 1 IP address (1 host up) scanned in 13.91 seconds
+
+$ sudo nmap -O --osscan-guess 192.168.56.20
+Starting Nmap 7.993 ( https://nmap.org ) at 2026-12-17 13:00 +0800
+Nmap scan report for 192.168.56.20 (192.168.56.20)
+Host is up (0.0010s latency).
+Not shown: 996 closed tcp ports (reset)
+PORT    STATE SERVICE
+22/tcp  open  ssh
+53/tcp  open  domain
+79/tcp  open  finger
+389/tcp open  ldap
+MAC Address: 08:00:27:CC:31:30 (Oracle VirtualBox virtual NIC)
+Aggressive OS guesses: Linux 4.15 - 5.19 (94%), Android 5 - 10 (Linux 3.4 - 3.18) (91%), Linux 2.6.32 (91%), Google Chromecast or Roku TV (Linux 4.9) (91%), Android 10 - 12 (Linux 4.14 - 4.19) (91%), Linux 5.10 - 5.19 (91%), Nintendo Switch (91%), Linux 3.2 - 4.14 (91%), Linux 5.4 - 5.10 (91%), OpenWrt 21.02 (Linux 5.4) (91%)
+No exact OS matches for host (If you know what OS is running on it, see https://nmap.org/submit/ ).
+TCP/IP fingerprint:
+OS:SCAN(V=7.993%E=4%D=12/17%OT=22%CT=1%CU=31039%PV=Y%DS=1%DC=D%G=Y%M=080027
+OS:%TM=6B236C84%P=x86_64-pc-linux-gnu)SEQ(SP=101%GCD=1%ISR=10A%TI=Z%CI=Z%TS
+OS:=21)SEQ(SP=105%GCD=1%ISR=10C%TI=Z%CI=Z%II=I%TS=22)SEQ(SP=FA%GCD=1%ISR=10
+OS:D%TI=Z%CI=Z%TS=22)SEQ(SP=FC%GCD=1%ISR=FC%TI=Z%CI=Z%TS=21)SEQ(SP=FD%GCD=1
+OS:%ISR=107%TI=Z%CI=Z%TS=21)OPS(O1=M5B4ST11NW8%O2=M5B4ST11NW8%O3=M5B4NNT11N
+OS:W8%O4=M5B4ST11NW8%O5=M5B4ST11NW8%O6=M5B4ST11)WIN(W1=FE88%W2=FE88%W3=FE88
+OS:%W4=FE88%W5=FE88%W6=FE88)ECN(R=Y%DF=Y%T=40%W=FAF0%O=M5B4NNSNW8%CC=Y%Q=)T
+OS:1(R=Y%DF=Y%T=40%S=O%A=S+%F=AS%RD=0%Q=)T2(R=N)T3(R=N)T4(R=Y%DF=Y%T=40%W=0
+OS:%S=A%A=Z%F=R%O=%RD=B1C2A1A3%Q=)T5(R=Y%DF=Y%T=40%W=0%S=Z%A=S+%F=AR%O=%RD=
+OS:B1C2A1A3%Q=)T6(R=Y%DF=Y%T=40%W=0%S=A%A=Z%F=R%O=%RD=B1C2A1A3%Q=)T7(R=Y%DF
+OS:=Y%T=40%W=0%S=Z%A=S+%F=AR%O=%RD=B1C2A1A3%Q=)U1(R=Y%DF=N%T=40%IPL=164%UN=
+OS:0%RIPL=G%RID=G%RIPCK=G%RUCK=G%RUD=G)IE(R=N)IE(R=Y%DFI=N%T=40%CD=S)
+
+Network Distance: 1 hop
+
+OS detection performed. Please report any incorrect results at https://nmap.org/submit/ .
+Nmap done: 1 IP address (1 host up) scanned in 13.96 seconds

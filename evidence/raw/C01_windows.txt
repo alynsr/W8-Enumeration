@@ -1,0 +1,43 @@
+    
+Local Area Connection:
+Node IpAddress: [0.0.0.0] Scope Id: []
+
+    Host not found.
+    
+Ethernet 2:
+Node IpAddress: [192.168.56.1] Scope Id: []
+
+           NetBIOS Remote Machine Name Table
+
+       Name               Type         Status
+    ---------------------------------------------
+    METASPLOITABLE <00>  UNIQUE      Registered 
+    METASPLOITABLE <03>  UNIQUE      Registered 
+    METASPLOITABLE <20>  UNIQUE      Registered 
+    __MSBROWSE__<01>  GROUP       Registered 
+    WORKGROUP      <00>  GROUP       Registered 
+    WORKGROUP      <1D>  UNIQUE      Registered 
+    WORKGROUP      <1E>  GROUP       Registered 
+
+    MAC Address = 00-00-00-00-00-00
+
+    
+Ethernet:
+Node IpAddress: [0.0.0.0] Scope Id: []
+
+    Host not found.
+    
+Wi-Fi:
+Node IpAddress: [192.168.0.20] Scope Id: []
+
+    Host not found.
+    
+Local Area Connection* 1:
+Node IpAddress: [0.0.0.0] Scope Id: []
+
+    Host not found.
+    
+Local Area Connection* 12:
+Node IpAddress: [0.0.0.0] Scope Id: []
+
+    Host not found.

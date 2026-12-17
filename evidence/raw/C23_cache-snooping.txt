@@ -1,0 +1,166 @@
+=== Challenge 23: cache-snooping ===
+Operator: ALYA KZ | Class: B03
+Host: kali | 2026-12-17 13:05:43 +0800
+
+# 1. Not asked before: expect no answer section
+
+$ dig www.wikipedia.org @192.168.56.20 +norecurse
+
+; <<>> DiG 9.20.31-1-Debian <<>> www.wikipedia.org @192.168.56.20 +norecurse
+; (1 server found)
+;; global options: +cmd
+;; Got answer:
+;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 17719
+;; flags: qr ra; QUERY: 1, ANSWER: 0, AUTHORITY: 13, ADDITIONAL: 1
+
+;; OPT PSEUDOSECTION:
+; EDNS: version: 0, flags:; udp: 1232
+; COOKIE: 35852f22936af7bb010000006b236da7cf33af052eb679c9 (good)
+;; QUESTION SECTION:
+;www.wikipedia.org.		IN	A
+
+;; AUTHORITY SECTION:
+.			3600000	IN	NS	J.ROOT-SERVERS.NET.
+.			3600000	IN	NS	H.ROOT-SERVERS.NET.
+.			3600000	IN	NS	K.ROOT-SERVERS.NET.
+.			3600000	IN	NS	F.ROOT-SERVERS.NET.
+.			3600000	IN	NS	C.ROOT-SERVERS.NET.
+.			3600000	IN	NS	L.ROOT-SERVERS.NET.
+.			3600000	IN	NS	I.ROOT-SERVERS.NET.
+.			3600000	IN	NS	B.ROOT-SERVERS.NET.
+.			3600000	IN	NS	E.ROOT-SERVERS.NET.
+.			3600000	IN	NS	D.ROOT-SERVERS.NET.
+.			3600000	IN	NS	G.ROOT-SERVERS.NET.
+.			3600000	IN	NS	A.ROOT-SERVERS.NET.
+.			3600000	IN	NS	M.ROOT-SERVERS.NET.
+
+;; Query time: 0 msec
+;; SERVER: 192.168.56.20#53(192.168.56.20) (UDP)
+;; WHEN: Thu Dec 17 13:05:43 +08 2026
+;; MSG SIZE  rcvd: 285
+
+
+# 2. A normal client looks the name up
+
+$ dig www.wikipedia.org @192.168.56.20 +noall +answer
+www.wikipedia.org.	86400	IN	CNAME	dyna.wikimedia.org.
+dyna.wikimedia.org.	7	IN	A	103.102.166.224
+
+# 3. Same snoop again: now answered from cache
+
+$ dig www.wikipedia.org @192.168.56.20 +norecurse
+
+; <<>> DiG 9.20.31-1-Debian <<>> www.wikipedia.org @192.168.56.20 +norecurse
+; (1 server found)
+;; global options: +cmd
+;; Got answer:
+;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 50450
+;; flags: qr ra; QUERY: 1, ANSWER: 2, AUTHORITY: 0, ADDITIONAL: 1
+
+;; OPT PSEUDOSECTION:
+; EDNS: version: 0, flags:; udp: 1232
+; COOKIE: 158722e6f96ef954010000006b236da7e4ae54032b0f84b9 (good)
+;; QUESTION SECTION:
+;www.wikipedia.org.		IN	A
+
+;; ANSWER SECTION:
+www.wikipedia.org.	86400	IN	CNAME	dyna.wikimedia.org.
+dyna.wikimedia.org.	7	IN	A	103.102.166.224
+
+;; Query time: 0 msec
+;; SERVER: 192.168.56.20#53(192.168.56.20) (UDP)
+;; WHEN: Thu Dec 17 13:05:43 +08 2026
+;; MSG SIZE  rcvd: 119
+
+
+# 4. Six seconds later: the TTL has counted down
+
+$ dig www.wikipedia.org @192.168.56.20 +norecurse +noall +answer
+www.wikipedia.org.	86394	IN	CNAME	dyna.wikimedia.org.
+dyna.wikimedia.org.	1	IN	A	103.102.166.224
+
+# 5. The handout's example
+
+$ dig example.com @192.168.56.20 +norecurse
+
+; <<>> DiG 9.20.31-1-Debian <<>> example.com @192.168.56.20 +norecurse
+; (1 server found)
+;; global options: +cmd
+;; Got answer:
+;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 52846
+;; flags: qr ra; QUERY: 1, ANSWER: 0, AUTHORITY: 13, ADDITIONAL: 1
+
+;; OPT PSEUDOSECTION:
+; EDNS: version: 0, flags:; udp: 1232
+; COOKIE: cda2a8d147eb78e0010000006b236dad53dc68e33db1cfe1 (good)
+;; QUESTION SECTION:
+;example.com.			IN	A
+
+;; AUTHORITY SECTION:
+.			3600000	IN	NS	H.ROOT-SERVERS.NET.
+.			3600000	IN	NS	L.ROOT-SERVERS.NET.
+.			3600000	IN	NS	A.ROOT-SERVERS.NET.
+.			3600000	IN	NS	J.ROOT-SERVERS.NET.
+.			3600000	IN	NS	F.ROOT-SERVERS.NET.
+.			3600000	IN	NS	C.ROOT-SERVERS.NET.
+.			3600000	IN	NS	K.ROOT-SERVERS.NET.
+.			3600000	IN	NS	B.ROOT-SERVERS.NET.
+.			3600000	IN	NS	D.ROOT-SERVERS.NET.
+.			3600000	IN	NS	E.ROOT-SERVERS.NET.
+.			3600000	IN	NS	I.ROOT-SERVERS.NET.
+.			3600000	IN	NS	G.ROOT-SERVERS.NET.
+.			3600000	IN	NS	M.ROOT-SERVERS.NET.
+
+;; Query time: 3 msec
+;; SERVER: 192.168.56.20#53(192.168.56.20) (UDP)
+;; WHEN: Thu Dec 17 13:05:49 +08 2026
+;; MSG SIZE  rcvd: 279
+
+
+# 6. A name that does not exist
+
+$ dig nosuchname-lab5.example.com @192.168.56.20
+
+; <<>> DiG 9.20.31-1-Debian <<>> nosuchname-lab5.example.com @192.168.56.20
+; (1 server found)
+;; global options: +cmd
+;; Got answer:
+;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 25981
+;; flags: qr rd ra; QUERY: 1, ANSWER: 0, AUTHORITY: 1, ADDITIONAL: 1
+
+;; OPT PSEUDOSECTION:
+; EDNS: version: 0, flags:; udp: 1232
+; COOKIE: 3928243e26e1c569010000006b236dad4e415176628a6036 (good)
+;; QUESTION SECTION:
+;nosuchname-lab5.example.com.	IN	A
+
+;; AUTHORITY SECTION:
+example.com.		1800	IN	SOA	elliott.ns.cloudflare.com. dns.cloudflare.com. 2422151317 10000 2400 604800 1800
+
+;; Query time: 75 msec
+;; SERVER: 192.168.56.20#53(192.168.56.20) (UDP)
+;; WHEN: Thu Dec 17 13:05:49 +08 2026
+;; MSG SIZE  rcvd: 146
+
+
+; <<>> DiG 9.20.31-1-Debian <<>> nosuchdomain-lab5-b03.org @192.168.56.20
+; (1 server found)
+;; global options: +cmd
+;; Got answer:
+;; ->>HEADER<<- opcode: QUERY, status: NXDOMAIN, id: 22667
+;; flags: qr rd ra; QUERY: 1, ANSWER: 0, AUTHORITY: 1, ADDITIONAL: 1
+
+;; OPT PSEUDOSECTION:
+; EDNS: version: 0, flags:; udp: 1232
+; COOKIE: 5e8d75b1fc47a59d010000006b236e0667ed9be440150900 (good)
+;; QUESTION SECTION:
+;nosuchdomain-lab5-b03.org.	IN	A
+
+;; AUTHORITY SECTION:
+org.			3600	IN	SOA	v0n0.pir-ns.org. hostmaster.donuts.email. 1797483451 7200 900 1209600 3600
+
+;; Query time: 19 msec
+;; SERVER: 192.168.56.20#53(192.168.56.20) (UDP)
+;; WHEN: Thu Dec 17 13:07:19 +08 2026
+;; MSG SIZE  rcvd: 153
+

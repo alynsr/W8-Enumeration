@@ -1,0 +1,473 @@
+=== Challenge 14: snmp-nse ===
+Operator: ALYA KZ | Class: B03
+Host: kali | 2026-12-17 12:55:41 +0800
+
+$ sudo nmap -sU -p161 --script=snmp-sysdescr 192.168.56.20
+Starting Nmap 7.993 ( https://nmap.org ) at 2026-12-17 12:55 +0800
+Nmap scan report for 192.168.56.20 (192.168.56.20)
+Host is up (0.00086s latency).
+
+PORT    STATE SERVICE
+161/udp open  snmp
+| snmp-sysdescr: Linux enumbox 7.2.15+kali-amd64 #1 SMP PREEMPT_DYNAMIC Kali 7.2.15-1kali1 (2026-11-03) x86_64
+|_  System uptime: 7m21.57s (44157 timeticks)
+MAC Address: 08:00:27:CC:31:30 (Oracle VirtualBox virtual NIC)
+
+Nmap done: 1 IP address (1 host up) scanned in 2.30 seconds
+
+$ sudo nmap -sU -p161 --script=snmp-processes 192.168.56.20
+Starting Nmap 7.993 ( https://nmap.org ) at 2026-12-17 12:55 +0800
+Nmap scan report for 192.168.56.20 (192.168.56.20)
+Host is up (0.0012s latency).
+
+PORT    STATE SERVICE
+161/udp open  snmp
+| snmp-processes: 
+|   1: 
+|     Name: systemd
+|     Path: /sbin/init
+|     Params: splash
+|   2: 
+|     Name: kthreadd
+|   3: 
+|     Name: pool_workqueue_release
+|   4: 
+|     Name: kworker/R-rcu_gp
+|   5: 
+|     Name: kworker/R-sync_wq
+|   6: 
+|     Name: kworker/R-kvfree_rcu_reclaim
+|   7: 
+|     Name: kworker/R-slub_flushwq
+|   8: 
+|     Name: kworker/R-netns
+|   9: 
+|     Name: kworker/0:0-events
+|   11: 
+|     Name: kworker/0:1-ata_sff
+|   12: 
+|     Name: kworker/u4:0-events_unbound
+|   13: 
+|     Name: kworker/R-mm_percpu_wq
+|   14: 
+|     Name: ksoftirqd/0
+|   15: 
+|     Name: rcu_preempt
+|   16: 
+|     Name: rcu_exp_par_gp_kthread_worker/0
+|   17: 
+|     Name: rcu_exp_gp_kthread_worker
+|   18: 
+|     Name: migration/0
+|   19: 
+|     Name: kprobe-optimizer
+|   20: 
+|     Name: idle_inject/0
+|   21: 
+|     Name: cpuhp/0
+|   23: 
+|     Name: kdevtmpfs
+|   24: 
+|     Name: kworker/R-inet_frag_wq
+|   25: 
+|     Name: rcu_tasks_kthread
+|   26: 
+|     Name: rcu_tasks_rude_kthread
+|   27: 
+|     Name: kauditd
+|   28: 
+|     Name: khungtaskd
+|   29: 
+|     Name: oom_reaper
+|   30: 
+|     Name: kworker/u4:1-events_unbound
+|   31: 
+|     Name: kworker/u4:2-events_unbound
+|   32: 
+|     Name: kworker/R-writeback
+|   33: 
+|     Name: kcompactd0
+|   34: 
+|     Name: ksmd
+|   35: 
+|     Name: khugepaged
+|   36: 
+|     Name: kworker/R-kblockd
+|   37: 
+|     Name: kworker/R-blkcg_punt_bio
+|   38: 
+|     Name: kworker/R-kintegrityd
+|   39: 
+|     Name: irq/9-acpi
+|   40: 
+|     Name: kworker/R-tpm_dev_wq
+|   41: 
+|     Name: kworker/R-edac-poller
+|   42: 
+|     Name: kworker/R-devfreq_wq
+|   43: 
+|     Name: kworker/R-quota_events_unbound
+|   44: 
+|     Name: kswapd0
+|   45: 
+|     Name: kdamond.0
+|   47: 
+|     Name: kworker/R-kthrotld
+|   48: 
+|     Name: kworker/R-acpi_thermal_pm
+|   49: 
+|     Name: kworker/R-mld
+|   51: 
+|     Name: kworker/R-ipv6_addrconf
+|   52: 
+|     Name: kworker/R-kstrp
+|   55: 
+|     Name: kworker/u4:3-pm
+|   60: 
+|     Name: kworker/u5:0-ttm
+|   153: 
+|     Name: kworker/R-ata_sff
+|   154: 
+|     Name: scsi_eh_0
+|   155: 
+|     Name: kworker/R-scsi_tmf_0
+|   156: 
+|     Name: scsi_eh_1
+|   157: 
+|     Name: kworker/R-scsi_tmf_1
+|   158: 
+|     Name: scsi_eh_2
+|   159: 
+|     Name: kworker/R-scsi_tmf_2
+|   160: 
+|     Name: kworker/u4:4-events_unbound
+|   161: 
+|     Name: kworker/0:1H-kblockd
+|   163: 
+|     Name: kworker/0:3-cgroup_release
+|   167: 
+|     Name: irq/18-vmwgfx
+|   168: 
+|     Name: kworker/R-ttm
+|   200: 
+|     Name: jbd2/sda1-8
+|   201: 
+|     Name: kworker/R-ext4-rsv-conversion
+|   259: 
+|     Name: systemd-journal
+|     Path: /usr/lib/systemd/systemd-journald
+|   314: 
+|     Name: systemd-udevd
+|     Path: /usr/lib/systemd/systemd-udevd
+|   359: 
+|     Name: systemd-userdbd
+|     Path: /usr/lib/systemd/systemd-userdbd
+|   380: 
+|     Name: psimon
+|   382: 
+|     Name: haveged
+|     Path: /usr/sbin/haveged
+|     Params: --Foreground --verbose=1
+|   385: 
+|     Name: kworker/R-rpciod
+|   386: 
+|     Name: kworker/R-xprtiod
+|   392: 
+|     Name: psimon
+|   417: 
+|     Name: cron
+|     Path: /usr/sbin/cron
+|     Params: -f
+|   418: 
+|     Name: dbus-daemon
+|     Path: /usr/bin/dbus-daemon
+|     Params: --system --address=systemd: --nofork --nopidfile --systemd-activation --syslog-only
+|   419: 
+|     Name: polkitd
+|     Path: /usr/lib/polkit-1/polkitd
+|     Params: --no-debug --log-level=notice
+|   421: 
+|     Name: systemd-logind
+|     Path: /usr/lib/systemd/systemd-logind
+|   459: 
+|     Name: kworker/0:2H-kblockd
+|   488: 
+|     Name: NetworkManager
+|     Path: /usr/sbin/NetworkManager
+|     Params: --no-daemon
+|   492: 
+|     Name: VBoxDRMClient
+|     Path: /usr/bin/VBoxDRMClient
+|   497: 
+|     Name: VBoxService
+|     Path: /usr/sbin/VBoxService
+|   520: 
+|     Name: ModemManager
+|     Path: /usr/sbin/ModemManager
+|   616: 
+|     Name: kworker/u5:2
+|   620: 
+|     Name: login
+|     Path: login -- kali
+|   812: 
+|     Name: systemd
+|     Path: /usr/lib/systemd/systemd
+|     Params: --user
+|   814: 
+|     Name: (sd-pam)
+|     Path: (sd-pam)
+|   835: 
+|     Name: dbus-daemon
+|     Path: /usr/bin/dbus-daemon
+|     Params: --session --address=systemd: --nofork --nopidfile --systemd-activation --syslog-only
+|   836: 
+|     Name: pipewire
+|     Path: /usr/bin/pipewire
+|   838: 
+|     Name: gnome-keyring-d
+|     Path: /usr/bin/gnome-keyring-daemon
+|     Params: --foreground --components=pkcs11,secrets --control-directory=/run/user/1000/keyring
+|   844: 
+|     Name: rtkit-daemon
+|     Path: /usr/libexec/rtkit-daemon
+|   845: 
+|     Name: mpris-proxy
+|     Path: /usr/bin/mpris-proxy
+|   846: 
+|     Name: wireplumber
+|     Path: /usr/bin/wireplumber
+|   847: 
+|     Name: pipewire
+|     Path: /usr/bin/pipewire
+|     Params: -c filter-chain.conf
+|   848: 
+|     Name: pipewire-pulse
+|     Path: /usr/bin/pipewire-pulse
+|   852: 
+|     Name: zsh
+|     Path: -zsh
+|   983: 
+|     Name: sshd
+|     Path: sshd: /usr/sbin/sshd -D [listener] 0 of 10-100 startups
+|   1039: 
+|     Name: snmpd
+|     Path: /usr/sbin/snmpd
+|     Params: -LOw -u Debian-snmp -g Debian-snmp -I -smux mteTrigger mteTriggerConf -f
+|   1096: 
+|     Name: slapd
+|     Path: /usr/sbin/slapd
+|     Params: -d0 -h ldap://192.168.56.20:389/ ldapi:/// -u openldap -g openldap
+|   1162: 
+|     Name: named
+|     Path: /usr/sbin/named
+|     Params: -f -u bind
+|   1228: 
+|     Name: ntpd
+|     Path: /usr/sbin/ntpd
+|     Params: -p /run/ntpd.pid -c /etc/ntpsec/ntp.conf -g -u ntpsec:ntpsec
+|   1290: 
+|     Name: inetd
+|     Path: /usr/sbin/inetd
+|   1350: 
+|     Name: charon-systemd
+|     Path: /usr/sbin/charon-systemd
+|   1447: 
+|     Name: psimon
+|   1453: 
+|     Name: samba
+|     Path: samba: root process
+|   1454: 
+|     Name: tfork(1455)
+|     Path: samba: tfork waiter process(1455)
+|   1455: 
+|     Name: s3fs[master]
+|     Path: samba: task[s3fs] pre-fork master
+|   1456: 
+|     Name: tfork(1458)
+|     Path: samba: tfork waiter process(1458)
+|   1457: 
+|     Name: tfork(1459)
+|     Path: samba: tfork waiter process(1459)
+|   1458: 
+|     Name: smbd
+|     Path: /usr/sbin/smbd
+|     Params: -D --option=server role check:inhibit=yes --foreground
+|   1459: 
+|     Name: rpc[master]
+|     Path: samba: task[rpc] pre-fork master
+|   1460: 
+|     Name: tfork(1461)
+|     Path: samba: tfork waiter process(1461)
+|   1461: 
+|     Name: nbt[master]
+|     Path: samba: task[nbt] pre-fork master
+|   1462: 
+|     Name: tfork(1463)
+|     Path: samba: tfork waiter process(1463)
+|   1463: 
+|     Name: wrepl[master]
+|     Path: samba: task[wrepl] pre-fork master
+|   1464: 
+|     Name: tfork(1465)
+|     Path: samba: tfork waiter process(1465)
+|   1465: 
+|     Name: ldap[master]
+|     Path: samba: task[ldap] pre-fork master
+|   1466: 
+|     Name: tfork(1468)
+|     Path: samba: tfork waiter process(1468)
+|   1467: 
+|     Name: tfork(1469)
+|     Path: samba: tfork waiter process(1469)
+|   1468: 
+|     Name: rpc(0)
+|     Path: samba: task[rpc] pre-forked worker(0)
+|   1469: 
+|     Name: cldap[master]
+|     Path: samba: task[cldap] pre-fork master
+|   1470: 
+|     Name: tfork(1472)
+|     Path: samba: tfork waiter process(1472)
+|   1471: 
+|     Name: tfork(1473)
+|     Path: samba: tfork waiter process(1473)
+|   1472: 
+|     Name: kdc[master]
+|     Path: samba: task[kdc] pre-fork master
+|   1473: 
+|     Name: rpc(1)
+|     Path: samba: task[rpc] pre-forked worker(1)
+|   1474: 
+|     Name: tfork(1476)
+|     Path: samba: tfork waiter process(1476)
+|   1475: 
+|     Name: tfork(1477)
+|     Path: samba: tfork waiter process(1477)
+|   1476: 
+|     Name: rpc(2)
+|     Path: samba: task[rpc] pre-forked worker(2)
+|   1477: 
+|     Name: drepl[master]
+|     Path: samba: task[drepl] pre-fork master
+|   1478: 
+|     Name: tfork(1480)
+|     Path: samba: tfork waiter process(1480)
+|   1479: 
+|     Name: tfork(1481)
+|     Path: samba: tfork waiter process(1481)
+|   1480: 
+|     Name: ft_scanner[mast
+|     Path: samba: task[ft_scanner] pre-fork master
+|   1481: 
+|     Name: rpc(3)
+|     Path: samba: task[rpc] pre-forked worker(3)
+|   1482: 
+|     Name: tfork(1485)
+|     Path: samba: tfork waiter process(1485)
+|   1483: 
+|     Name: tfork(1486)
+|     Path: samba: tfork waiter process(1486)
+|   1485: 
+|     Name: winbindd[master
+|     Path: samba: task[winbindd] pre-fork master
+|   1486: 
+|     Name: kdc(0)
+|     Path: samba: task[kdc] pre-forked worker(0)
+|   1487: 
+|     Name: tfork(1489)
+|     Path: samba: tfork waiter process(1489)
+|   1488: 
+|     Name: tfork(1493)
+|     Path: samba: tfork waiter process(1493)
+|   1489: 
+|     Name: ntp_signd[maste
+|     Path: samba: task[ntp_signd] pre-fork master
+|   1490: 
+|     Name: tfork(1491)
+|     Path: samba: tfork waiter process(1491)
+|   1491: 
+|     Name: winbindd
+|     Path: /usr/sbin/winbindd
+|     Params: -D --option=server role check:inhibit=yes --foreground
+|   1492: 
+|     Name: tfork(1495)
+|     Path: samba: tfork waiter process(1495)
+|   1493: 
+|     Name: kdc(1)
+|     Path: samba: task[kdc] pre-forked worker(1)
+|   1494: 
+|     Name: tfork(1496)
+|     Path: samba: tfork waiter process(1496)
+|   1495: 
+|     Name: kcc[master]
+|     Path: samba: task[kcc] pre-fork master
+|   1496: 
+|     Name: kdc(2)
+|     Path: samba: task[kdc] pre-forked worker(2)
+|   1497: 
+|     Name: tfork(1499)
+|     Path: samba: tfork waiter process(1499)
+|   1498: 
+|     Name: tfork(1501)
+|     Path: samba: tfork waiter process(1501)
+|   1499: 
+|     Name: dnsupdate[maste
+|     Path: samba: task[dnsupdate] pre-fork master
+|   1500: 
+|     Name: tfork(1502)
+|     Path: samba: tfork waiter process(1502)
+|   1501: 
+|     Name: kdc(3)
+|     Path: samba: task[kdc] pre-forked worker(3)
+|   1502: 
+|     Name: dns[master]
+|     Path: samba: task[dns] pre-fork master
+|   1512: 
+|     Name: smbd-notifyd
+|     Path: smbd: notifyd
+|     Params: .
+|   1513: 
+|     Name: smbd-cleanupd
+|     Path: smbd: cleanupd 
+|   1514: 
+|     Name: wb[CORP]
+|     Path: winbindd: domain child [CORP]
+|   1515: 
+|     Name: wb-idmap
+|     Path: winbindd: idmap child
+|   1516: 
+|     Name: tfork(1517)
+|     Path: samba: tfork waiter process(1517)
+|   1517: 
+|     Name: ldap(0)
+|     Path: samba: task[ldap] pre-forked worker(0)
+|   1518: 
+|     Name: tfork(1519)
+|     Path: samba: tfork waiter process(1519)
+|   1519: 
+|     Name: ldap(1)
+|     Path: samba: task[ldap] pre-forked worker(1)
+|   1520: 
+|     Name: tfork(1521)
+|     Path: samba: tfork waiter process(1521)
+|   1521: 
+|     Name: ldap(2)
+|     Path: samba: task[ldap] pre-forked worker(2)
+|   1522: 
+|     Name: tfork(1523)
+|     Path: samba: tfork waiter process(1523)
+|   1523: 
+|     Name: ldap(3)
+|     Path: samba: task[ldap] pre-forked worker(3)
+|   1585: 
+|     Name: systemd-userwor
+|     Path: systemd-userwork: waiting...
+|   1586: 
+|     Name: systemd-userwor
+|     Path: systemd-userwork: waiting...
+|   1587: 
+|     Name: systemd-userwor
+|_    Path: systemd-userwork: waiting...
+MAC Address: 08:00:27:CC:31:30 (Oracle VirtualBox virtual NIC)
+
+Nmap done: 1 IP address (1 host up) scanned in 3.71 seconds

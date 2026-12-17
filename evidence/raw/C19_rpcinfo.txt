@@ -1,0 +1,28 @@
+=== Challenge 19: rpcinfo ===
+Operator: ALYA KZ | Class: B03
+Host: kali | 2026-12-17 11:50:05 +0800
+
+$ rpcinfo -p 192.168.56.102
+   program vers proto   port  service
+    100000    2   tcp    111  portmapper
+    100000    2   udp    111  portmapper
+    100024    1   udp  49028  status
+    100024    1   tcp  51516  status
+    100003    2   udp   2049  nfs
+    100003    3   udp   2049  nfs
+    100003    4   udp   2049  nfs
+    100021    1   udp  33643  nlockmgr
+    100021    3   udp  33643  nlockmgr
+    100021    4   udp  33643  nlockmgr
+    100003    2   tcp   2049  nfs
+    100003    3   tcp   2049  nfs
+    100003    4   tcp   2049  nfs
+    100021    1   tcp  51288  nlockmgr
+    100021    3   tcp  51288  nlockmgr
+    100021    4   tcp  51288  nlockmgr
+    100005    1   udp  41782  mountd
+    100005    1   tcp  40130  mountd
+    100005    2   udp  41782  mountd
+    100005    2   tcp  40130  mountd
+    100005    3   udp  41782  mountd
+    100005    3   tcp  40130  mountd

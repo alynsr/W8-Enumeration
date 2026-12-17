@@ -1,0 +1,19 @@
+=== Challenge 22: correlation ===
+Operator: ALYA KZ | Class: B03
+Host: kali | 2026-12-17 13:58:03 +0800
+**38 usernames from 6 sources (SMB, SMTP, LDAP, AD, SNMP, Finger). 10 appear in more than one source.**
+
+| Username | SMB | SMTP | LDAP | AD | SNMP | Finger | Group | Sources |
+|---|:-:|:-:|:-:|:-:|:-:|:-:|---|:-:|
+| `svc_backup` |  |  | C6 | C21 | C4 | C18 | Domain Admins (AD), it-admins (LDAP) | 4 |
+| `student` |  |  | C6 | C21 |  | C18 | - | 3 |
+| `daemon` | C12 | C29 |  |  |  |  | - | 2 |
+| `ftp` | C12 | C29 |  |  |  |  | - | 2 |
+| `msfadmin` | C12 | C7 |  |  |  |  | - | 2 |
+| `mysql` | C12 | C29 |  |  |  |  | - | 2 |
+| `postgres` | C12 | C29 |  |  |  |  | - | 2 |
+| `root` | C12 | C7 |  |  |  |  | - | 2 |
+| `service` | C12 | C29 |  |  |  |  | - | 2 |
+| `user` | C12 | C29 |  |  |  |  | - | 2 |
+
+Seen in one source only: **AD** `administrator`; **SMB** `backup`, `bin`, `bind`, `dhcp`, `distccd`, `games`, `gnats`, `irc`, `klog`, `libuuid`, `list`, `lp`, `mail`, `man`, `news`, `nobody`, `postfix`, `proftpd`, `proxy`, `sshd`, `sync`, `sys`, `syslog`, `telnetd`, `tomcat55`, `uucp`, `www-data`.

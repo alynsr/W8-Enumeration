@@ -1,0 +1,97 @@
+=== Challenge 4: snmpwalk ===
+Operator: ALYA KZ | Class: B03
+Host: kali | 2026-12-17 12:52:05 +0800
+
+$ snmpwalk -v1 -c public 192.168.56.20 1.3.6.1.2.1.1
+iso.3.6.1.2.1.1.1.0 = STRING: "Linux enumbox 7.2.15+kali-amd64 #1 SMP PREEMPT_DYNAMIC Kali 7.2.15-1kali1 (2026-11-03) x86_64"
+iso.3.6.1.2.1.1.2.0 = OID: iso.3.6.1.4.1.8072.3.2.10
+iso.3.6.1.2.1.1.3.0 = Timeticks: (22279) 0:03:42.79
+iso.3.6.1.2.1.1.4.0 = STRING: "svc_backup <svc_backup@vuln.lab>"
+iso.3.6.1.2.1.1.5.0 = STRING: "enumbox.vuln.lab"
+iso.3.6.1.2.1.1.6.0 = STRING: "Lab rack 1"
+iso.3.6.1.2.1.1.8.0 = Timeticks: (0) 0:00:00.00
+iso.3.6.1.2.1.1.9.1.2.1 = OID: iso.3.6.1.6.3.10.3.1.1
+iso.3.6.1.2.1.1.9.1.2.2 = OID: iso.3.6.1.6.3.11.3.1.1
+iso.3.6.1.2.1.1.9.1.2.3 = OID: iso.3.6.1.6.3.15.2.1.1
+iso.3.6.1.2.1.1.9.1.2.4 = OID: iso.3.6.1.6.3.1
+iso.3.6.1.2.1.1.9.1.2.5 = OID: iso.3.6.1.6.3.16.2.2.1
+iso.3.6.1.2.1.1.9.1.2.6 = OID: iso.3.6.1.2.1.49
+iso.3.6.1.2.1.1.9.1.2.7 = OID: iso.3.6.1.2.1.50
+iso.3.6.1.2.1.1.9.1.2.8 = OID: iso.3.6.1.2.1.4
+iso.3.6.1.2.1.1.9.1.2.9 = OID: iso.3.6.1.6.3.13.3.1.3
+iso.3.6.1.2.1.1.9.1.2.10 = OID: iso.3.6.1.2.1.92
+iso.3.6.1.2.1.1.9.1.3.1 = STRING: "The SNMP Management Architecture MIB."
+iso.3.6.1.2.1.1.9.1.3.2 = STRING: "The MIB for Message Processing and Dispatching."
+iso.3.6.1.2.1.1.9.1.3.3 = STRING: "The management information definitions for the SNMP User-based Security Model."
+iso.3.6.1.2.1.1.9.1.3.4 = STRING: "The MIB module for SNMPv2 entities"
+iso.3.6.1.2.1.1.9.1.3.5 = STRING: "View-based Access Control Model for SNMP."
+iso.3.6.1.2.1.1.9.1.3.6 = STRING: "The MIB module for managing TCP implementations"
+iso.3.6.1.2.1.1.9.1.3.7 = STRING: "The MIB module for managing UDP implementations"
+iso.3.6.1.2.1.1.9.1.3.8 = STRING: "The MIB module for managing IP and ICMP implementations"
+iso.3.6.1.2.1.1.9.1.3.9 = STRING: "The MIB modules for managing SNMP Notification, plus filtering."
+iso.3.6.1.2.1.1.9.1.3.10 = STRING: "The MIB module for logging SNMP Notifications."
+iso.3.6.1.2.1.1.9.1.4.1 = Timeticks: (0) 0:00:00.00
+iso.3.6.1.2.1.1.9.1.4.2 = Timeticks: (0) 0:00:00.00
+iso.3.6.1.2.1.1.9.1.4.3 = Timeticks: (0) 0:00:00.00
+iso.3.6.1.2.1.1.9.1.4.4 = Timeticks: (0) 0:00:00.00
+iso.3.6.1.2.1.1.9.1.4.5 = Timeticks: (0) 0:00:00.00
+iso.3.6.1.2.1.1.9.1.4.6 = Timeticks: (0) 0:00:00.00
+iso.3.6.1.2.1.1.9.1.4.7 = Timeticks: (0) 0:00:00.00
+iso.3.6.1.2.1.1.9.1.4.8 = Timeticks: (0) 0:00:00.00
+iso.3.6.1.2.1.1.9.1.4.9 = Timeticks: (0) 0:00:00.00
+iso.3.6.1.2.1.1.9.1.4.10 = Timeticks: (0) 0:00:00.00
+
+# Interfaces
+
+$ snmpwalk -v1 -c public 192.168.56.20 1.3.6.1.2.1.2.2.1.2
+iso.3.6.1.2.1.2.2.1.2.1 = STRING: "lo"
+iso.3.6.1.2.1.2.2.1.2.2 = STRING: "Intel Corporation 82540EM Gigabit Ethernet Controller"
+iso.3.6.1.2.1.2.2.1.2.3 = STRING: "Intel Corporation 82540EM Gigabit Ethernet Controller"
+
+# Processes (first 25)
+
+$ snmpwalk -v1 -c public 192.168.56.20 1.3.6.1.2.1.25.4.2.1.2 | head -25
+iso.3.6.1.2.1.25.4.2.1.2.1 = STRING: "systemd"
+iso.3.6.1.2.1.25.4.2.1.2.2 = STRING: "kthreadd"
+iso.3.6.1.2.1.25.4.2.1.2.3 = STRING: "pool_workqueue_release"
+iso.3.6.1.2.1.25.4.2.1.2.4 = STRING: "kworker/R-rcu_gp"
+iso.3.6.1.2.1.25.4.2.1.2.5 = STRING: "kworker/R-sync_wq"
+iso.3.6.1.2.1.25.4.2.1.2.6 = STRING: "kworker/R-kvfree_rcu_reclaim"
+iso.3.6.1.2.1.25.4.2.1.2.7 = STRING: "kworker/R-slub_flushwq"
+iso.3.6.1.2.1.25.4.2.1.2.8 = STRING: "kworker/R-netns"
+iso.3.6.1.2.1.25.4.2.1.2.9 = STRING: "kworker/0:0-events"
+iso.3.6.1.2.1.25.4.2.1.2.10 = STRING: "kworker/0:0H-kblockd"
+iso.3.6.1.2.1.25.4.2.1.2.11 = STRING: "kworker/0:1-ata_sff"
+iso.3.6.1.2.1.25.4.2.1.2.12 = STRING: "kworker/u4:0-ext4-rsv-conversion"
+iso.3.6.1.2.1.25.4.2.1.2.13 = STRING: "kworker/R-mm_percpu_wq"
+iso.3.6.1.2.1.25.4.2.1.2.14 = STRING: "ksoftirqd/0"
+iso.3.6.1.2.1.25.4.2.1.2.15 = STRING: "rcu_preempt"
+iso.3.6.1.2.1.25.4.2.1.2.16 = STRING: "rcu_exp_par_gp_kthread_worker/0"
+iso.3.6.1.2.1.25.4.2.1.2.17 = STRING: "rcu_exp_gp_kthread_worker"
+iso.3.6.1.2.1.25.4.2.1.2.18 = STRING: "migration/0"
+iso.3.6.1.2.1.25.4.2.1.2.19 = STRING: "kprobe-optimizer"
+iso.3.6.1.2.1.25.4.2.1.2.20 = STRING: "idle_inject/0"
+iso.3.6.1.2.1.25.4.2.1.2.21 = STRING: "cpuhp/0"
+iso.3.6.1.2.1.25.4.2.1.2.23 = STRING: "kdevtmpfs"
+iso.3.6.1.2.1.25.4.2.1.2.24 = STRING: "kworker/R-inet_frag_wq"
+iso.3.6.1.2.1.25.4.2.1.2.25 = STRING: "rcu_tasks_kthread"
+iso.3.6.1.2.1.25.4.2.1.2.26 = STRING: "rcu_tasks_rude_kthread"
+
+# Control test: a wrong community string
+
+$ snmpwalk -v1 -c wrongstring -r1 -t2 192.168.56.20 1.3.6.1.2.1.1
+Timeout: No Response from 192.168.56.20
+iso.3.6.1.2.1.25.4.2.1.2.983 = STRING: "sshd"
+iso.3.6.1.2.1.25.4.2.1.2.1039 = STRING: "snmpd"
+iso.3.6.1.2.1.25.4.2.1.2.1096 = STRING: "slapd"
+iso.3.6.1.2.1.25.4.2.1.2.1162 = STRING: "named"
+iso.3.6.1.2.1.25.4.2.1.2.1228 = STRING: "ntpd"
+iso.3.6.1.2.1.25.4.2.1.2.1290 = STRING: "inetd"
+iso.3.6.1.2.1.25.4.2.1.2.1350 = STRING: "charon-systemd"
+iso.3.6.1.2.1.25.4.2.1.2.1453 = STRING: "samba"
+iso.3.6.1.2.1.25.4.2.1.2.1465 = STRING: "ldap[master]"
+iso.3.6.1.2.1.25.4.2.1.2.1469 = STRING: "cldap[master]"
+iso.3.6.1.2.1.25.4.2.1.2.1517 = STRING: "ldap(0)"
+iso.3.6.1.2.1.25.4.2.1.2.1519 = STRING: "ldap(1)"
+iso.3.6.1.2.1.25.4.2.1.2.1521 = STRING: "ldap(2)"
+iso.3.6.1.2.1.25.4.2.1.2.1523 = STRING: "ldap(3)"

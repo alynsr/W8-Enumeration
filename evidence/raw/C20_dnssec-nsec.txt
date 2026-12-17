@@ -1,0 +1,35 @@
+=== Challenge 20: dnssec-nsec ===
+Operator: ALYA KZ | Class: B03
+Host: kali | 2026-12-17 12:59:58 +0800
+
+$ sudo nmap -sSU -p53 --script dns-nsec-enum --script-args dns-nsec-enum.domains=vuln.lab 192.168.56.20
+Starting Nmap 7.993 ( https://nmap.org ) at 2026-12-17 12:59 +0800
+Nmap scan report for 192.168.56.20 (192.168.56.20)
+Host is up (0.00085s latency).
+
+PORT   STATE SERVICE
+53/tcp open  domain
+53/udp open  domain
+| dns-nsec-enum: 
+|   vuln.lab
+|     vuln.lab
+|     backup.vuln.lab
+|     dc1.vuln.lab
+|     dev-hidden.vuln.lab
+|     mail.vuln.lab
+|     ns1.vuln.lab
+|     vpn.vuln.lab
+|_    www.vuln.lab
+MAC Address: 08:00:27:CC:31:30 (Oracle VirtualBox virtual NIC)
+
+Nmap done: 1 IP address (1 host up) scanned in 2.32 seconds
+
+# Manual NSEC walk, following each 'next name' until it returns to the start
+vuln.lab.                    -> backup.vuln.lab.
+backup.vuln.lab.             -> dc1.vuln.lab.
+dc1.vuln.lab.                -> dev-hidden.vuln.lab.
+dev-hidden.vuln.lab.         -> mail.vuln.lab.
+mail.vuln.lab.               -> ns1.vuln.lab.
+ns1.vuln.lab.                -> vpn.vuln.lab.
+vpn.vuln.lab.                -> www.vuln.lab.
+www.vuln.lab.                -> vuln.lab.

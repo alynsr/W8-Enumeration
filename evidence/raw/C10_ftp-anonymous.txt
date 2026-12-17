@@ -1,0 +1,19 @@
+=== Challenge 10: ftp-anonymous ===
+Operator: ALYA KZ | Class: B03
+Host: kali | 2026-12-17 11:44:41 +0800
+
+$ printf 'user anonymous lab@example.com\nsyst\npwd\nls -la\nbye\n' | ftp -inv 192.168.56.102
+Connected to 192.168.56.102.
+220 (vsFTPd 2.3.4)
+331 Please specify the password.
+230 Login successful.
+Remote system type is UNIX.
+Using binary mode to transfer files.
+215 UNIX Type: L8
+Remote directory: /
+229 Entering Extended Passive Mode (|||14044|).
+150 Here comes the directory listing.
+drwxr-xr-x    2 0        65534        4096 Mar 17  2010 .
+drwxr-xr-x    2 0        65534        4096 Mar 17  2010 ..
+226 Directory send OK.
+221 Goodbye.

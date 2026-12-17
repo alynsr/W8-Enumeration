@@ -1,0 +1,20 @@
+=== Challenge 30: ctf ===
+Operator: ALYA KZ | Class: B03
+Host: kali | 2026-12-17 13:58:03 +0800
+**13 of 13 categories confirmed** (full marks need at least 10).
+
+| # | Category | Result | Evidence |
+|:-:|---|---|---|
+| 1 | OS identified as Linux | ✅ Confirmed | [C17](evidence/raw/C17_os-detection.txt) |
+| 2 | Dozens of open ports | ✅ Confirmed (30 TCP ports) | [C26](evidence/raw/C26_full-profile.txt) |
+| 3 | SMB null/guest session | ✅ Confirmed | [C12](evidence/raw/C12_enum4linux.txt) |
+| 4 | SNMP `public` string | ✅ Confirmed | [C4](evidence/raw/C04_snmpwalk.txt) |
+| 5 | DNS zone transfer | ✅ Confirmed | [C15](evidence/raw/C15_zone-transfer.txt) |
+| 6 | LDAP anonymous bind | ✅ Confirmed | [C6](evidence/raw/C06_ldap-anonymous.txt) |
+| 7 | NFS export open to all | ✅ Confirmed | [C13](evidence/raw/C13_nfs.txt) |
+| 8 | SMTP VRFY confirms users | ✅ Confirmed | [C7](evidence/raw/C07_smtp-vrfy.txt) |
+| 9 | IKE VPN reveals its crypto | ✅ Confirmed | [C25](evidence/raw/C25_ike.txt) |
+| 10 | IPv6 responding | ✅ Confirmed | [C27](evidence/raw/C27_ipv6.txt) |
+| 11 | NTP exposes its peers | ✅ Confirmed | [C8](evidence/raw/C08_ntp.txt) |
+| 12 | RPC services listed | ✅ Confirmed | [C19](evidence/raw/C19_rpcinfo.txt) |
+| 13 | Finger exposes accounts | ✅ Confirmed | [C18](evidence/raw/C18_finger.txt) |

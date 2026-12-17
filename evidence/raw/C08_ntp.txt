@@ -1,0 +1,21 @@
+=== Challenge 8: ntp ===
+Operator: ALYA KZ | Class: B03
+Host: kali | 2026-12-17 13:08:00 +0800
+
+$ ntpq -pn 192.168.56.20
+     remote           refid      st t when poll reach   delay   offset   jitter
+===============================================================================
++162.159.200.123 10.56.8.250      3 u   24   64  377  12.5899 -18.7717  21.0860
+*47.254.196.78   202.185.190.216  2 u   27   64  377   6.3329 -30.6244   8.9506
++103.16.183.23   185.125.190.123  3 u   24   64  217  37.2118 -16.3438  19.9524
+
+$ ntpq -c rv 192.168.56.20
+associd=0 status=0618 leap_none, sync_ntp, 1 event, no_sys_peer,
+leap=00, stratum=3, precision=-30, rootdelay=14.847, rootdisp=105.517,
+rootdist=62.302, refid=47.254.196.78,
+reftime=eecdec52.ce8039e2 2026-12-17T05:06:26.806Z, tc=6, peer=62259,
+offset=-35.232108, frequency=430.96, sys_jitter=16.255186,
+clk_jitter=12.358491, clock=eecdecb1.525f41c0 2026-12-17T05:08:01.321Z,
+processor="x86_64", system="Linux", release="7.2.15+kali-amd64",
+version="ntpd ntpsec-1.2.5", clk_wander=6.082242, tai=0,
+leapsec="1970-01-01T00:00Z", expire="1970-01-01T00:00Z", mintc=0

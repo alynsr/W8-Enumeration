@@ -1,0 +1,207 @@
+=== Challenge 26: full-profile ===
+Operator: ALYA KZ | Class: B03
+Host: kali | 2026-12-17 13:13:36 +0800
+
+$ sudo nmap -sS -sV -O -p- -T4 192.168.56.102
+Starting Nmap 7.993 ( https://nmap.org ) at 2026-12-17 13:13 +0800
+Nmap scan report for 192.168.56.102 (192.168.56.102)
+Host is up (0.0010s latency).
+Not shown: 65505 closed tcp ports (reset)
+PORT      STATE SERVICE     VERSION
+21/tcp    open  ftp         vsftpd 2.3.4
+22/tcp    open  ssh         OpenSSH 4.7p1 Debian 8ubuntu1 (protocol 2.0)
+23/tcp    open  telnet      Linux telnetd
+25/tcp    open  smtp        Postfix smtpd
+53/tcp    open  domain      ISC BIND 9.4.2
+80/tcp    open  http        Apache httpd 2.2.8 ((Ubuntu) DAV/2)
+111/tcp   open  rpcbind     2 (RPC #100000)
+139/tcp   open  netbios-ssn Samba smbd 3.X - 4.X (workgroup: WORKGROUP)
+445/tcp   open  netbios-ssn Samba smbd 3.X - 4.X (workgroup: WORKGROUP)
+512/tcp   open  exec        netkit-rsh rexecd
+513/tcp   open  login       OpenBSD or Solaris rlogind
+514/tcp   open  shell       Netkit rshd
+1099/tcp  open  java-rmi    GNU Classpath grmiregistry
+1524/tcp  open  bindshell   Metasploitable root shell
+2049/tcp  open  nfs         2-4 (RPC #100003)
+2121/tcp  open  ftp         ProFTPD 1.3.1
+3306/tcp  open  mysql       MySQL 5.0.51a-3ubuntu5
+3632/tcp  open  distccd     distccd v1 ((GNU) 4.2.4 (Ubuntu 4.2.4-1ubuntu4))
+5432/tcp  open  postgresql  PostgreSQL DB 8.3.0 - 8.3.7
+5900/tcp  open  vnc         VNC (protocol 3.3)
+6000/tcp  open  X11         (access denied)
+6667/tcp  open  irc         UnrealIRCd
+6697/tcp  open  irc         UnrealIRCd
+8009/tcp  open  ajp13       Apache Jserv (Protocol v1.3)
+8180/tcp  open  http        Apache Tomcat/Coyote JSP engine 1.1
+8787/tcp  open  drb         Ruby DRb RMI (Ruby 1.8; path /usr/lib/ruby/1.8/drb)
+35979/tcp open  java-rmi    GNU Classpath grmiregistry
+40130/tcp open  mountd      1-3 (RPC #100005)
+51288/tcp open  nlockmgr    1-4 (RPC #100021)
+51516/tcp open  status      1 (RPC #100024)
+MAC Address: 08:00:27:BA:D4:48 (Oracle VirtualBox virtual NIC)
+No exact OS matches for host (If you know what OS is running on it, see https://nmap.org/submit/ ).
+TCP/IP fingerprint:
+OS:SCAN(V=7.993%E=4%D=12/17%OT=21%CT=1%CU=38324%PV=Y%DS=1%DC=D%G=Y%M=080027
+OS:%TM=6B237020%P=x86_64-pc-linux-gnu)SEQ(SP=C1%GCD=1%ISR=CB%TI=Z%CI=Z%TS=7
+OS:)SEQ(SP=C2%GCD=1%ISR=C7%TI=Z%CI=Z%TS=7)SEQ(SP=C6%GCD=1%ISR=D1%TI=Z%CI=Z%
+OS:TS=7)SEQ(SP=C7%GCD=1%ISR=CB%TI=Z%CI=Z%II=I%TS=7)SEQ(SP=CD%GCD=1%ISR=CF%T
+OS:I=Z%CI=Z%TS=7)OPS(O1=M5B4ST11NW5%O2=M5B4ST11NW5%O3=M5B4NNT11NW5%O4=M5B4S
+OS:T11NW5%O5=M5B4ST11NW5%O6=M5B4ST11)WIN(W1=16A0%W2=16A0%W3=16A0%W4=16A0%W5
+OS:=16A0%W6=16A0)ECN(R=Y%DF=Y%T=40%W=16D0%O=M5B4NNSNW5%CC=N%Q=)T1(R=Y%DF=Y%
+OS:T=40%S=O%A=S+%F=AS%RD=0%Q=)T2(R=N)T3(R=Y%DF=Y%T=40%W=16A0%S=O%A=S+%F=AS%
+OS:O=M5B4ST11NW5%RD=0%Q=)T4(R=Y%DF=Y%T=40%W=0%S=A%A=Z%F=R%O=%RD=B1C2A1A3%Q=
+OS:)T5(R=Y%DF=Y%T=40%W=0%S=Z%A=S+%F=AR%O=%RD=B1C2A1A3%Q=)T6(R=Y%DF=Y%T=40%W
+OS:=0%S=A%A=Z%F=R%O=%RD=B1C2A1A3%Q=)T7(R=Y%DF=Y%T=40%W=0%S=Z%A=S+%F=AR%O=%R
+OS:D=B1C2A1A3%Q=)U1(R=Y%DF=N%T=40%IPL=164%UN=0%RIPL=G%RID=G%RIPCK=G%RUCK=G%
+OS:RUD=G)IE(R=N)IE(R=Y%DFI=N%T=40%CD=S)
+
+Network Distance: 1 hop
+Service Info: Hosts:  metasploitable.localdomain, irc.Metasploitable.LAN; OSs: Unix, Linux; CPE: cpe:/o:linux:linux_kernel
+
+OS and Service detection performed. Please report any incorrect results at https://nmap.org/submit/ .
+Nmap done: 1 IP address (1 host up) scanned in 159.79 seconds
+
+$ sudo nmap -sS -sV -O -T4 192.168.56.20
+Starting Nmap 7.993 ( https://nmap.org ) at 2026-12-17 13:16 +0800
+Nmap scan report for 192.168.56.20 (192.168.56.20)
+Host is up (0.00082s latency).
+Not shown: 996 closed tcp ports (reset)
+PORT    STATE SERVICE VERSION
+22/tcp  open  ssh     OpenSSH 10.6p2 Debian 1 (protocol 2.0)
+53/tcp  open  domain  ISC BIND 9.20.31-1 (Debian Linux)
+79/tcp  open  finger  Linux fingerd
+389/tcp open  ldap    OpenLDAP 2.2.X - 2.3.X
+MAC Address: 08:00:27:CC:31:30 (Oracle VirtualBox virtual NIC)
+No exact OS matches for host (If you know what OS is running on it, see https://nmap.org/submit/ ).
+TCP/IP fingerprint:
+OS:SCAN(V=7.993%E=4%D=12/17%OT=22%CT=1%CU=40155%PV=Y%DS=1%DC=D%G=Y%M=080027
+OS:%TM=6B237039%P=x86_64-pc-linux-gnu)SEQ(SP=101%GCD=1%ISR=10D%TI=Z%CI=Z%TS
+OS:=21)SEQ(SP=103%GCD=1%ISR=107%TI=Z%CI=Z%TS=22)SEQ(SP=104%GCD=1%ISR=108%TI
+OS:=Z%CI=Z%II=I%TS=21)SEQ(SP=104%GCD=1%ISR=10C%TI=Z%CI=Z%TS=21)SEQ(SP=106%G
+OS:CD=1%ISR=10E%TI=Z%CI=Z%TS=21)OPS(O1=M5B4ST11NW8%O2=M5B4ST11NW8%O3=M5B4NN
+OS:T11NW8%O4=M5B4ST11NW8%O5=M5B4ST11NW8%O6=M5B4ST11)WIN(W1=FE88%W2=FE88%W3=
+OS:FE88%W4=FE88%W5=FE88%W6=FE88)ECN(R=Y%DF=Y%T=40%W=FAF0%O=M5B4NNSNW8%CC=Y%
+OS:Q=)T1(R=Y%DF=Y%T=40%S=O%A=S+%F=AS%RD=0%Q=)T2(R=N)T3(R=N)T4(R=Y%DF=Y%T=40
+OS:%W=0%S=A%A=Z%F=R%O=%RD=B1C2A1A3%Q=)T5(R=Y%DF=Y%T=40%W=0%S=Z%A=S+%F=AR%O=
+OS:%RD=B1C2A1A3%Q=)T6(R=Y%DF=Y%T=40%W=0%S=A%A=Z%F=R%O=%RD=B1C2A1A3%Q=)T7(R=
+OS:Y%DF=Y%T=40%W=0%S=Z%A=S+%F=AR%O=%RD=B1C2A1A3%Q=)U1(R=Y%DF=N%T=40%IPL=164
+OS:%UN=0%RIPL=G%RID=G%RIPCK=G%RUCK=G%RUD=G)IE(R=N)IE(R=Y%DFI=N%T=40%CD=S)
+
+Network Distance: 1 hop
+Service Info: OS: Linux; CPE: cpe:/o:linux:linux_kernel
+
+OS and Service detection performed. Please report any incorrect results at https://nmap.org/submit/ .
+Nmap done: 1 IP address (1 host up) scanned in 25.26 seconds
+
+$ sudo nmap -sS -sV -T4 192.168.56.30
+Starting Nmap 7.993 ( https://nmap.org ) at 2026-12-17 13:16 +0800
+Nmap scan report for 192.168.56.30 (192.168.56.30)
+Host is up (0.00050s latency).
+Not shown: 985 closed tcp ports (reset)
+PORT      STATE SERVICE      VERSION
+22/tcp    open  ssh          OpenSSH 10.6p2 Debian 1 (protocol 2.0)
+53/tcp    open  domain       (generic dns response: NOTIMP)
+79/tcp    open  finger       Linux fingerd
+88/tcp    open  kerberos-sec (server time: 2026-12-17 05:16:50Z)
+135/tcp   open  msrpc        Microsoft Windows RPC
+139/tcp   open  netbios-ssn  Samba smbd 4
+389/tcp   open  ldap         (Anonymous bind OK)
+445/tcp   open  netbios-ssn  Samba smbd 4
+464/tcp   open  kpasswd5?
+636/tcp   open  ssl/ldap     (Anonymous bind OK)
+3268/tcp  open  ldap         (Anonymous bind OK)
+3269/tcp  open  ssl/ldap     (Anonymous bind OK)
+49152/tcp open  msrpc        Microsoft Windows RPC
+49153/tcp open  msrpc        Microsoft Windows RPC
+49154/tcp open  msrpc        Microsoft Windows RPC
+2 services unrecognized despite returning data. If you know the service/version, please submit the following fingerprints at https://nmap.org/cgi-bin/submit.cgi?new-service :
+==============NEXT SERVICE FINGERPRINT (SUBMIT INDIVIDUALLY)==============
+SF-Port53-TCP:V=7.993%I=7%D=12/17%Time=6B23704C%P=x86_64-pc-linux-gnu%r(DN
+SF:SStatusRequestTCP,E,"\0\x0c\0\0\x90\x04\0\0\0\0\0\0\0\0");
+==============NEXT SERVICE FINGERPRINT (SUBMIT INDIVIDUALLY)==============
+SF-Port88-TCP:V=7.993%I=7%D=12/17%Time=6B237047%P=x86_64-pc-linux-gnu%r(Ke
+SF:rberos,68,"\0\0\0d~b0`\xa0\x03\x02\x01\x05\xa1\x03\x02\x01\x1e\xa4\x11\
+SF:x18\x0f20261217051650Z\xa5\x05\x02\x03\r\x15\x92\xa6\x03\x02\x01\x06\xa
+SF:9\x04\x1b\x02NM\xaa\x170\x15\xa0\x03\x02\x01\0\xa1\x0e0\x0c\x1b\x06krbt
+SF:gt\x1b\x02NM\xab\x16\x1b\x14No\x20client\x20in\x20request");
+MAC Address: 08:00:27:CC:31:30 (Oracle VirtualBox virtual NIC)
+Service Info: OSs: Linux, Windows; CPE: cpe:/o:linux:linux_kernel, cpe:/o:microsoft:windows
+
+Service detection performed. Please report any incorrect results at https://nmap.org/submit/ .
+Nmap done: 1 IP address (1 host up) scanned in 61.40 seconds
+
+$ sudo nmap -sU --top-ports 30 192.168.56.102 192.168.56.20
+Starting Nmap 7.993 ( https://nmap.org ) at 2026-12-17 13:17 +0800
+Nmap scan report for 192.168.56.102 (192.168.56.102)
+Host is up (0.0026s latency).
+
+PORT      STATE         SERVICE
+53/udp    open          domain
+67/udp    closed        dhcps
+68/udp    open|filtered dhcpc
+69/udp    open|filtered tftp
+111/udp   open          rpcbind
+123/udp   closed        ntp
+135/udp   closed        msrpc
+137/udp   open          netbios-ns
+138/udp   open|filtered netbios-dgm
+139/udp   open|filtered netbios-ssn
+161/udp   open|filtered snmp
+162/udp   closed        snmptrap
+445/udp   closed        microsoft-ds
+500/udp   closed        isakmp
+514/udp   closed        syslog
+520/udp   closed        route
+631/udp   closed        ipp
+996/udp   closed        vsinet
+997/udp   open|filtered maitrd
+998/udp   open|filtered puparp
+999/udp   closed        applix
+1434/udp  closed        ms-sql-m
+1701/udp  open|filtered L2TP
+1900/udp  closed        upnp
+3283/udp  open|filtered netassistant
+4500/udp  closed        nat-t-ike
+5353/udp  closed        zeroconf
+49152/udp closed        unknown
+49153/udp open|filtered unknown
+49154/udp closed        unknown
+MAC Address: 08:00:27:BA:D4:48 (Oracle VirtualBox virtual NIC)
+
+Nmap scan report for 192.168.56.20 (192.168.56.20)
+Host is up (0.0012s latency).
+
+PORT      STATE         SERVICE
+53/udp    open          domain
+67/udp    open|filtered dhcps
+68/udp    closed        dhcpc
+69/udp    open|filtered tftp
+111/udp   closed        rpcbind
+123/udp   open          ntp
+135/udp   open|filtered msrpc
+137/udp   closed        netbios-ns
+138/udp   open|filtered netbios-dgm
+139/udp   open|filtered netbios-ssn
+161/udp   open          snmp
+162/udp   closed        snmptrap
+445/udp   closed        microsoft-ds
+500/udp   open          isakmp
+514/udp   open|filtered syslog
+520/udp   closed        route
+631/udp   closed        ipp
+996/udp   closed        vsinet
+997/udp   open|filtered maitrd
+998/udp   open|filtered puparp
+999/udp   closed        applix
+1434/udp  closed        ms-sql-m
+1701/udp  open|filtered L2TP
+1900/udp  closed        upnp
+3283/udp  closed        netassistant
+4500/udp  open|filtered nat-t-ike
+5353/udp  closed        zeroconf
+49152/udp open|filtered unknown
+49153/udp open|filtered unknown
+49154/udp open|filtered unknown
+MAC Address: 08:00:27:CC:31:30 (Oracle VirtualBox virtual NIC)
+
+Nmap done: 2 IP addresses (2 hosts up) scanned in 17.11 seconds

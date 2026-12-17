@@ -1,0 +1,101 @@
+=== Challenge 6: ldap-anonymous ===
+Operator: ALYA KZ | Class: B03
+Host: kali | 2026-12-17 12:54:07 +0800
+
+# Ask the server for its base DN
+
+$ ldapsearch -x -H ldap://192.168.56.20 -s base -b '' namingContexts
+# extended LDIF
+#
+# LDAPv3
+# base <> with scope baseObject
+# filter: (objectclass=*)
+# requesting: namingContexts 
+#
+
+#
+dn:
+namingContexts: dc=vuln,dc=lab
+
+# search result
+search: 2
+result: 0 Success
+
+# numResponses: 2
+# numEntries: 1
+
+$ ldapsearch -x -H ldap://192.168.56.20 -b 'dc=vuln,dc=lab'
+# extended LDIF
+#
+# LDAPv3
+# base <dc=vuln,dc=lab> with scope subtree
+# filter: (objectclass=*)
+# requesting: ALL
+#
+
+# vuln.lab
+dn: dc=vuln,dc=lab
+objectClass: top
+objectClass: dcObject
+objectClass: organization
+o: Vuln Lab
+dc: vuln
+
+# people, vuln.lab
+dn: ou=people,dc=vuln,dc=lab
+objectClass: organizationalUnit
+ou: people
+
+# groups, vuln.lab
+dn: ou=groups,dc=vuln,dc=lab
+objectClass: organizationalUnit
+ou: groups
+
+# student, people, vuln.lab
+dn: uid=student,ou=people,dc=vuln,dc=lab
+objectClass: inetOrgPerson
+uid: student
+cn: Lab Student
+sn: Student
+mail: student@vuln.lab
+description: Standard user
+
+# svc_backup, people, vuln.lab
+dn: uid=svc_backup,ou=people,dc=vuln,dc=lab
+objectClass: inetOrgPerson
+uid: svc_backup
+cn: Backup Service
+sn: Service
+mail: svc_backup@vuln.lab
+description: Service account, runs the nightly NFS backup
+
+# it-admins, groups, vuln.lab
+dn: cn=it-admins,ou=groups,dc=vuln,dc=lab
+objectClass: groupOfNames
+cn: it-admins
+member: uid=svc_backup,ou=people,dc=vuln,dc=lab
+
+# search result
+search: 2
+result: 0 Success
+
+# numResponses: 7
+# numEntries: 6
+
+# Control test: anonymous search on the domain controller
+
+$ ldapsearch -x -H ldap://192.168.56.30 -b 'DC=corp,DC=lab' | head -20
+# extended LDIF
+#
+# LDAPv3
+# base <DC=corp,DC=lab> with scope subtree
+# filter: (objectclass=*)
+# requesting: ALL
+#
+
+# search result
+search: 2
+result: 1 Operations error
+text: 00002020: Operation unavailable without authentication
+
+# numResponses: 1

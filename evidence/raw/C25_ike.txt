@@ -1,0 +1,41 @@
+=== Challenge 25: ike ===
+Operator: ALYA KZ | Class: B03
+Host: kali | 2026-12-17 13:07:44 +0800
+
+$ sudo ike-scan -M 192.168.56.20
+Starting ike-scan 1.9.6 with 1 hosts (http://www.nta-monitor.com/tools/ike-scan/)
+192.168.56.20	Notify message 5 (INVALID_MAJOR_VERSION)
+	HDR=(CKY-R=0000000000000000, IKEv2, flags=0x28)
+
+Ending ike-scan 1.9.6: 1 hosts scanned in 0.019 seconds (52.31 hosts/sec).  0 returned handshake; 1 returned notify
+
+# Ask for AES-256 / SHA1 / PSK / group 14
+
+$ sudo ike-scan -M --trans=7/256,2,1,14 192.168.56.20
+Starting ike-scan 1.9.6 with 1 hosts (http://www.nta-monitor.com/tools/ike-scan/)
+192.168.56.20	Notify message 5 (INVALID_MAJOR_VERSION)
+	HDR=(CKY-R=0000000000000000, IKEv2, flags=0x28)
+
+Ending ike-scan 1.9.6: 1 hosts scanned in 0.008 seconds (129.02 hosts/sec).  0 returned handshake; 1 returned notify
+
+# Ask for AES-128 / SHA1 / PSK / group 2
+
+$ sudo ike-scan -M --trans=7/128,2,1,2 192.168.56.20
+Starting ike-scan 1.9.6 with 1 hosts (http://www.nta-monitor.com/tools/ike-scan/)
+192.168.56.20	Notify message 5 (INVALID_MAJOR_VERSION)
+	HDR=(CKY-R=0000000000000000, IKEv2, flags=0x28)
+
+Ending ike-scan 1.9.6: 1 hosts scanned in 0.008 seconds (117.90 hosts/sec).  0 returned handshake; 1 returned notify
+
+# Control test: RSA signature authentication
+
+$ sudo ike-scan -M --trans=7/256,2,3,14 192.168.56.20
+Starting ike-scan 1.9.6 with 1 hosts (http://www.nta-monitor.com/tools/ike-scan/)
+192.168.56.20	Notify message 5 (INVALID_MAJOR_VERSION)
+	HDR=(CKY-R=0000000000000000, IKEv2, flags=0x28)
+
+Ending ike-scan 1.9.6: 1 hosts scanned in 0.010 seconds (103.20 hosts/sec).  0 returned handshake; 1 returned notify
+Starting ike-scan 1.9.6 with 1 hosts (http://www.nta-monitor.com/tools/ike-scan/)
+192.168.56.20	IKEv2 SA_INIT Handshake returned HDR=(CKY-R=a0dfd6cfc339c08f, IKEv2) SA=(Encr=AES_CBC,KeyLength=256 Integ=HMAC_SHA1_96 Prf=HMAC_SHA1 DH_Group=2:modp1024) KeyExchange(132 bytes) Nonce(32 bytes) Notification(4 bytes) Notification(4 bytes)
+
+Ending ike-scan 1.9.6: 1 hosts scanned in 0.026 seconds (37.91 hosts/sec).  1 returned handshake; 0 returned notify

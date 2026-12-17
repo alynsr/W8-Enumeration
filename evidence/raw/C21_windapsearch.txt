@@ -1,0 +1,197 @@
+=== Challenge 21: windapsearch ===
+Operator: ALYA KZ | Class: B03
+Host: kali | 2026-12-17 13:02:22 +0800
+
+$ python3 /opt/windapsearch/windapsearch.py -d corp.lab --dc-ip 192.168.56.30 -u student@corp.lab -p 'Student#2026' --groups
+[+] Using Domain Controller at: 192.168.56.30
+[+] Getting defaultNamingContext from Root DSE
+[+]	Found: DC=corp,DC=lab
+[+] Attempting bind
+[+]	...success! Binded as: 
+[+]	 u:CORP\student
+
+[+] Enumerating all AD groups
+[+]	Found 38 groups: 
+
+cn: Group Policy Creator Owners
+distinguishedName: CN=Group Policy Creator Owners,CN=Users,DC=corp,DC=lab
+
+cn: Print Operators
+distinguishedName: CN=Print Operators,CN=Builtin,DC=corp,DC=lab
+
+cn: IIS_IUSRS
+distinguishedName: CN=IIS_IUSRS,CN=Builtin,DC=corp,DC=lab
+
+cn: Distributed COM Users
+distinguishedName: CN=Distributed COM Users,CN=Builtin,DC=corp,DC=lab
+
+cn: Backup Operators
+distinguishedName: CN=Backup Operators,CN=Builtin,DC=corp,DC=lab
+
+cn: Pre-Windows 2000 Compatible Access
+distinguishedName: CN=Pre-Windows 2000 Compatible Access,CN=Builtin,DC=corp,DC=lab
+
+cn: Terminal Server License Servers
+distinguishedName: CN=Terminal Server License Servers,CN=Builtin,DC=corp,DC=lab
+
+cn: Network Configuration Operators
+distinguishedName: CN=Network Configuration Operators,CN=Builtin,DC=corp,DC=lab
+
+cn: Performance Log Users
+distinguishedName: CN=Performance Log Users,CN=Builtin,DC=corp,DC=lab
+
+cn: Schema Admins
+distinguishedName: CN=Schema Admins,CN=Users,DC=corp,DC=lab
+
+cn: Read-only Domain Controllers
+distinguishedName: CN=Read-only Domain Controllers,CN=Users,DC=corp,DC=lab
+
+cn: Allowed RODC Password Replication Group
+distinguishedName: CN=Allowed RODC Password Replication Group,CN=Users,DC=corp,DC=lab
+
+cn: Domain Controllers
+distinguishedName: CN=Domain Controllers,CN=Users,DC=corp,DC=lab
+
+cn: RAS and IAS Servers
+distinguishedName: CN=RAS and IAS Servers,CN=Users,DC=corp,DC=lab
+
+cn: Domain Guests
+distinguishedName: CN=Domain Guests,CN=Users,DC=corp,DC=lab
+
+cn: Cert Publishers
+distinguishedName: CN=Cert Publishers,CN=Users,DC=corp,DC=lab
+
+cn: Denied RODC Password Replication Group
+distinguishedName: CN=Denied RODC Password Replication Group,CN=Users,DC=corp,DC=lab
+
+cn: Enterprise Admins
+distinguishedName: CN=Enterprise Admins,CN=Users,DC=corp,DC=lab
+
+cn: Cryptographic Operators
+distinguishedName: CN=Cryptographic Operators,CN=Builtin,DC=corp,DC=lab
+
+cn: Performance Monitor Users
+distinguishedName: CN=Performance Monitor Users,CN=Builtin,DC=corp,DC=lab
+
+cn: DnsAdmins
+distinguishedName: CN=DnsAdmins,CN=Users,DC=corp,DC=lab
+
+cn: Protected Users
+distinguishedName: CN=Protected Users,CN=Users,DC=corp,DC=lab
+
+cn: Account Operators
+distinguishedName: CN=Account Operators,CN=Builtin,DC=corp,DC=lab
+
+cn: Certificate Service DCOM Access
+distinguishedName: CN=Certificate Service DCOM Access,CN=Builtin,DC=corp,DC=lab
+
+cn: Domain Computers
+distinguishedName: CN=Domain Computers,CN=Users,DC=corp,DC=lab
+
+cn: Enterprise Read-only Domain Controllers
+distinguishedName: CN=Enterprise Read-only Domain Controllers,CN=Users,DC=corp,DC=lab
+
+cn: Server Operators
+distinguishedName: CN=Server Operators,CN=Builtin,DC=corp,DC=lab
+
+cn: DnsUpdateProxy
+distinguishedName: CN=DnsUpdateProxy,CN=Users,DC=corp,DC=lab
+
+cn: Domain Admins
+distinguishedName: CN=Domain Admins,CN=Users,DC=corp,DC=lab
+
+cn: Event Log Readers
+distinguishedName: CN=Event Log Readers,CN=Builtin,DC=corp,DC=lab
+
+cn: Windows Authorization Access Group
+distinguishedName: CN=Windows Authorization Access Group,CN=Builtin,DC=corp,DC=lab
+
+cn: Replicator
+distinguishedName: CN=Replicator,CN=Builtin,DC=corp,DC=lab
+
+cn: Users
+distinguishedName: CN=Users,CN=Builtin,DC=corp,DC=lab
+
+cn: Incoming Forest Trust Builders
+distinguishedName: CN=Incoming Forest Trust Builders,CN=Builtin,DC=corp,DC=lab
+
+cn: Remote Desktop Users
+distinguishedName: CN=Remote Desktop Users,CN=Builtin,DC=corp,DC=lab
+
+cn: Administrators
+distinguishedName: CN=Administrators,CN=Builtin,DC=corp,DC=lab
+
+cn: Guests
+distinguishedName: CN=Guests,CN=Builtin,DC=corp,DC=lab
+
+cn: Domain Users
+distinguishedName: CN=Domain Users,CN=Users,DC=corp,DC=lab
+
+
+[*] Bye!
+
+$ python3 /opt/windapsearch/windapsearch.py -d corp.lab --dc-ip 192.168.56.30 -u student@corp.lab -p 'Student#2026' --users
+[+] Using Domain Controller at: 192.168.56.30
+[+] Getting defaultNamingContext from Root DSE
+[+]	Found: DC=corp,DC=lab
+[+] Attempting bind
+[+]	...success! Binded as: 
+[+]	 u:CORP\student
+
+[+] Enumerating all AD users
+[+]	Found 5 users: 
+
+cn: Lab Student
+userPrincipalName: student@corp.lab
+
+cn: krbtgt
+
+cn: Guest
+
+cn: Administrator
+
+cn: svc_backup
+userPrincipalName: svc_backup@corp.lab
+
+
+[*] Bye!
+
+$ python3 /opt/windapsearch/windapsearch.py -d corp.lab --dc-ip 192.168.56.30 -u student@corp.lab -p 'Student#2026' --da
+[+] Using Domain Controller at: 192.168.56.30
+[+] Getting defaultNamingContext from Root DSE
+[+]	Found: DC=corp,DC=lab
+[+] Attempting bind
+[+]	...success! Binded as: 
+[+]	 u:CORP\student
+[+] Attempting to enumerate all Domain Admins
+[+] Using DN: CN=Domain Admins,CN=Users.CN=Domain Admins,CN=Users,DC=corp,DC=lab
+[+]	Found 2 Domain Admins:
+
+cn: Administrator
+
+cn: svc_backup
+userPrincipalName: svc_backup@corp.lab
+
+[+] Using DN: CN=Domain Admins,CN=Users.CN=Domain Admins,CN=Users,DC=corp,DC=lab
+[+]	Found 2 Domain Admins:
+
+cn: Administrator
+
+cn: svc_backup
+userPrincipalName: svc_backup@corp.lab
+
+
+[*] Bye!
+
+# Cross-check: members of Domain Admins
+
+$ ldapsearch -x -LLL -H ldap://192.168.56.30 -D student@corp.lab -w 'Student#2026' -b DC=corp,DC=lab '(&(objectClass=user)(memberOf=CN=Domain Admins,CN=Users,DC=corp,DC=lab))' sAMAccountName
+dn: CN=Administrator,CN=Users,DC=corp,DC=lab
+sAMAccountName: Administrator
+
+dn: CN=svc_backup,CN=Users,DC=corp,DC=lab
+sAMAccountName: svc_backup
+
+
+
+

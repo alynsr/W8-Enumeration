@@ -1,0 +1,73 @@
+=== Challenge 29: smtp-nse ===
+Operator: ALYA KZ | Class: B03
+Host: kali | 2026-12-17 11:50:20 +0800
+
+$ nmap -p25 --script=smtp-enum-users --script-args userdb=wordlists/users.txt 192.168.56.102
+Starting Nmap 7.993 ( https://nmap.org ) at 2026-12-17 11:50 +0800
+Nmap scan report for 192.168.56.102 (192.168.56.102)
+Host is up (0.00099s latency).
+
+PORT   STATE SERVICE
+25/tcp open  smtp
+| smtp-enum-users: 
+|_  Couldn't find any accounts
+MAC Address: 08:00:27:BA:D4:48 (Oracle VirtualBox virtual NIC)
+
+Nmap done: 1 IP address (1 host up) scanned in 2.27 seconds
+
+$ nmap -p25 --script=smtp-enum-users --script-args 'smtp-enum-users.methods={VRFY},userdb=wordlists/users.txt' 192.168.56.102
+Starting Nmap 7.993 ( https://nmap.org ) at 2026-12-17 11:50 +0800
+Nmap scan report for 192.168.56.102 (192.168.56.102)
+Host is up (0.00090s latency).
+
+PORT   STATE SERVICE
+25/tcp open  smtp
+| smtp-enum-users: 
+|_  Couldn't find any accounts
+MAC Address: 08:00:27:BA:D4:48 (Oracle VirtualBox virtual NIC)
+
+Nmap done: 1 IP address (1 host up) scanned in 2.20 seconds
+
+$ nmap -p25 --script=smtp-open-relay 192.168.56.102
+Starting Nmap 7.993 ( https://nmap.org ) at 2026-12-17 11:50 +0800
+Nmap scan report for 192.168.56.102 (192.168.56.102)
+Host is up (0.00099s latency).
+
+PORT   STATE SERVICE
+25/tcp open  smtp
+|_smtp-open-relay: Server doesn't seem to be an open relay, all tests failed
+MAC Address: 08:00:27:BA:D4:48 (Oracle VirtualBox virtual NIC)
+
+Nmap done: 1 IP address (1 host up) scanned in 20.34 seconds
+
+# Second tool
+
+$ smtp-user-enum -M VRFY -U wordlists/users.txt -t 192.168.56.102
+Starting smtp-user-enum v1.2 ( http://pentestmonkey.net/tools/smtp-user-enum )
+
+ ----------------------------------------------------------
+|                   Scan Information                       |
+ ----------------------------------------------------------
+
+Mode ..................... VRFY
+Worker Processes ......... 5
+Usernames file ........... wordlists/users.txt
+Target count ............. 1
+Username count ........... 10
+Target TCP port .......... 25
+Query timeout ............ 5 secs
+Target domain ............ 
+
+######## Scan started at Thu Dec 17 11:50:45 2026 #########
+192.168.56.102: root exists
+192.168.56.102: msfadmin exists
+192.168.56.102: service exists
+192.168.56.102: user exists
+192.168.56.102: postgres exists
+192.168.56.102: ftp exists
+192.168.56.102: mysql exists
+192.168.56.102: daemon exists
+######## Scan completed at Thu Dec 17 11:50:45 2026 #########
+8 results.
+
+10 queries in 1 seconds (10.0 queries / sec)

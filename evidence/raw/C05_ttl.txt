@@ -1,0 +1,40 @@
+=== Challenge 5: ttl ===
+Operator: ALYA KZ | Class: B03
+Host: kali | 2026-12-17 12:53:19 +0800
+
+$ ping -c 4 192.168.56.102
+PING 192.168.56.102 (192.168.56.102) 56(84) bytes of data.
+64 bytes from 192.168.56.102: icmp_seq=1 ttl=64 time=0.867 ms
+64 bytes from 192.168.56.102: icmp_seq=2 ttl=64 time=1.19 ms
+64 bytes from 192.168.56.102: icmp_seq=3 ttl=64 time=1.17 ms
+64 bytes from 192.168.56.102: icmp_seq=4 ttl=64 time=0.989 ms
+
+--- 192.168.56.102 ping statistics ---
+4 packets transmitted, 4 received, 0% packet loss, time 3005ms
+rtt min/avg/max/mdev = 0.867/1.052/1.190/0.132 ms
+
+$ ping -c 4 192.168.56.20
+PING 192.168.56.20 (192.168.56.20) 56(84) bytes of data.
+64 bytes from 192.168.56.20: icmp_seq=1 ttl=64 time=0.719 ms
+64 bytes from 192.168.56.20: icmp_seq=2 ttl=64 time=0.648 ms
+64 bytes from 192.168.56.20: icmp_seq=3 ttl=64 time=0.895 ms
+64 bytes from 192.168.56.20: icmp_seq=4 ttl=64 time=0.886 ms
+
+--- 192.168.56.20 ping statistics ---
+4 packets transmitted, 4 received, 0% packet loss, time 3030ms
+rtt min/avg/max/mdev = 0.648/0.787/0.895/0.106 ms
+
+# Windows host (may be blocked by its firewall)
+
+$ ping -c 4 192.168.56.1
+PING 192.168.56.1 (192.168.56.1) 56(84) bytes of data.
+
+--- 192.168.56.1 ping statistics ---
+4 packets transmitted, 0 received, 100% packet loss, time 3058ms
+
+
+# Hop count, to rule out routers between us
+
+$ ip route get 192.168.56.102
+192.168.56.102 dev eth1 src 192.168.56.103 uid 1000 
+    cache 

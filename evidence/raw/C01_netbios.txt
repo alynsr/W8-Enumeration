@@ -1,0 +1,44 @@
+=== Challenge 1: netbios ===
+Operator: ALYA KZ | Class: B03
+Host: kali | 2026-12-17 11:43:59 +0800
+
+# nbtstat is run from Windows (tools/windows.cmd). This is the Linux cross-check.
+
+$ nmblookup -A 192.168.56.102
+Looking up status of 192.168.56.102
+	METASPLOITABLE  <00> -         B <ACTIVE> 
+	METASPLOITABLE  <03> -         B <ACTIVE> 
+	METASPLOITABLE  <20> -         B <ACTIVE> 
+	..__MSBROWSE__. <01> - <GROUP> B <ACTIVE> 
+	WORKGROUP       <00> - <GROUP> B <ACTIVE> 
+	WORKGROUP       <1d> -         B <ACTIVE> 
+	WORKGROUP       <1e> - <GROUP> B <ACTIVE> 
+
+	MAC Address = 00-00-00-00-00-00
+
+
+$ nbtscan -v 192.168.56.102
+Doing NBT name scan for addresses from 192.168.56.102
+
+
+NetBIOS Name Table for Host 192.168.56.102:
+
+Incomplete packet, 335 bytes long.
+Name             Service          Type             
+----------------------------------------
+METASPLOITABLE   <00>             UNIQUE
+METASPLOITABLE   <03>             UNIQUE
+METASPLOITABLE   <20>             UNIQUE
+METASPLOITABLE   <00>             UNIQUE
+METASPLOITABLE   <03>             UNIQUE
+METASPLOITABLE   <20>             UNIQUE
+__MSBROWSE__  <01>              GROUP
+WORKGROUP        <00>              GROUP
+WORKGROUP        <1d>             UNIQUE
+WORKGROUP        <1e>              GROUP
+WORKGROUP        <00>              GROUP
+WORKGROUP        <1d>             UNIQUE
+WORKGROUP        <1e>              GROUP
+
+Adapter address: 00:00:00:00:00:00
+----------------------------------------

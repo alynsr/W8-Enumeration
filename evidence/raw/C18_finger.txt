@@ -1,0 +1,25 @@
+=== Challenge 18: finger ===
+Operator: ALYA KZ | Class: B03
+Host: kali | 2026-12-17 12:59:58 +0800
+
+$ finger @192.168.56.20
+No one logged on.
+
+$ finger student@192.168.56.20
+Login: student        			Name: Lab Student
+Directory: /home/student            	Shell: /bin/bash
+Never logged in.
+No mail.
+No Plan.
+
+$ finger svc_backup@192.168.56.20
+Login: svc_backup     			Name: Backup Service
+Directory: /home/svc_backup         	Shell: /bin/bash
+Never logged in.
+No mail.
+No Plan.
+
+# Control test: service not offered
+
+$ timeout 10 finger @192.168.56.102
+finger: connect: Connection refused
