@@ -30,7 +30,7 @@
 
 ## Summary
 
-TODO: write four or five sentences, last. Include: all 30 challenges completed, 13 of 13 categories, the most serious finding (NFS shares the whole disk), the account `svc_backup` that appeared in four sources and is a Domain Admin, and the first thing you would fix.
+I completed all 30 enumeration challenges against Metasploitable 2 and a second victim machine that I built for the lab, using Kali Linux and Windows as attackers, and confirmed all 13 of the 13 scored categories. The most serious finding was in Challenge 13: Metasploitable shares its entire file system (/) over NFS with every host, and Nmap reported that the share allows files to be modified and deleted. Across the challenges, the account svc_backup appeared in four separate sources (SNMP, LDAP, Finger and Active Directory) and turned out to be a member of Domain Admins, so one stolen password could give an attacker control of the whole domain. Several results also showed why one tool is not enough: Nmap missed users that other tools found, and it guessed the wrong kernel for Victim 2. The first thing I would fix is the NFS export, by sharing only the folders that are needed, to named hosts, with root_squash turned on.
 
 ## Results scorecard
 
