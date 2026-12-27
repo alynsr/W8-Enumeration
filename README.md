@@ -35,7 +35,6 @@ I completed all 30 enumeration challenges against Metasploitable 2 and a second 
 ## Results scorecard
 
 <!-- AUTO:SCORECARD -->
-**13 of 13 categories confirmed** (full marks need at least 10).
 
 | # | Category | Result | Evidence |
 |:-:|---|---|---|
