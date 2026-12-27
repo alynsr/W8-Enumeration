@@ -214,7 +214,7 @@ WORKGROUP        <1d>             UNIQUE
 
 The suffix gives the role: `<00>` UNIQUE is the workstation name, `<00>` GROUP the workgroup, `<03>` the messenger service and `<20>` the file server service.
 
-TODO: say which suffix proves file sharing is on, and which challenge you did next because of it.
+The <20> suffix proves that file sharing is on, because it is the code for the File Server service, and Metasploitable registered it as METASPLOITABLE <20> UNIQUE. This is why I enumerated SMB next, in Challenges 11 and 12, where the server listed 35 users and its shares without asking for a password. The same seven names appeared from nbtstat on Windows and nmblookup on Kali, so the result does not depend on one tool.
 
 **Limitations:** Only works where NetBIOS over TCP/IP (UDP 137) is enabled and reachable. Modern Windows networks often use DNS and port 445 instead. The names are self-reported and can be changed.
 
@@ -291,7 +291,7 @@ Nmap done: 1 IP address (1 host up) scanned in 2.17 seconds
 
 `-F` checks Nmap's 100 most common TCP ports instead of the default 1,000.
 
-TODO: say what kind of machine this mix of ports suggests, and how many more ports Challenge 26 found.
+This mix of ports suggests one Linux server doing many jobs at once: file sharing (FTP, SMB, NFS), mail (SMTP), DNS, web hosting (HTTP, AJP) and two databases (MySQL, PostgreSQL). Old remote-access services such as Telnet and the r services (512 to 514) send logins in clear text, which suggests the machine is old or poorly maintained. A real server would normally run only a few of these, so every extra service gives an attacker another way in. The full scan in Challenge 26 found 30 open ports, 12 more than this fast scan, including risky services such as distccd on port 3632, so a fast scan alone would have missed part of the attack surface.
 
 **Limitations:** Covers only 100 TCP ports and no UDP. Service names come from a port table and are not verified; that takes `-sV` (Challenge 16).
 
@@ -389,7 +389,7 @@ cloudflare.com.		900	IN	MX	5 mxb-canary.global.inbound.cf-emailsecurity.net.
 
 A gives IPv4, AAAA gives IPv6, MX the mail servers (lowest preference first) and NS the authoritative name servers. Many servers answer `ANY` with a minimal reply, as RFC 8482 allows, so each type is also queried on its own.
 
-TODO: say what the TXT records reveal about the services the company uses, and how an attacker could use that.
+The TXT records reveal which outside services the company uses, because many of them are verification codes that services such as Google, Atlassian, Docker, Stripe and Zoom ask a domain owner to publish. An attacker could use this list to write a convincing phishing email, such as a fake Atlassian or Zoom login notice, because staff would expect messages from those services. The SPF record shows who is allowed to send email for the domain, and its -all setting tells other servers to reject everyone else, which makes forging the company's own address harder. These records must be public for the services to work, so the risk is not that they exist, but that old or unused verification codes stay published and keep revealing services the company no longer uses.
 
 **Limitations:** Shows only public records, as seen by one resolver at one time. CDN and anycast addresses may not be the real server. Ordinary lookups only; the domain was not scanned.
 
@@ -488,7 +488,19 @@ iso.3.6.1.2.1.1.9.1.4.8 = Timeticks: (0) 0:00:00.00
 
 In SNMPv1 and v2c the community string is the only protection and travels in clear text. The wrong-string test is the control: it shows that `public` is what opened the data.
 
-TODO: say which value helps an attacker most and why, and how the process list guided your later challenges.
+The value that helps an attacker most is sysContact, because it gave away a real username, svc_backup, without any login. That name later appeared in LDAP, Finger and Active Directory, where it turned out to be a Domain Admin, so this one SNMP value pointed straight to the most valuable account in the lab. The process list then worked as a map of what to test next, because it showed which services were running before I had scanned for them:
+
+
+| **Process**| 	**Challenges it led to**|
+|---|---|
+| slapd |	6 (LDAP) |
+| named	| 15, 20, 23 (DNS) |
+| ntpd	| 8, 28 (NTP) |
+| inetd	| 18 (Finger) |
+|charon-systemd	 | 25 (VPN) |
+| samba, ldap[master] |	21 (Active Directory) |
+
+All of this came from one default community string, public, which shows why SNMP v1 and v2c should be replaced with SNMPv3.
 
 **Limitations:** UDP gives no reply for a wrong string, a filtered port or a stopped service, so silence is ambiguous. I set the contact name myself when building this host. Write access was not tested.
 
@@ -585,7 +597,7 @@ $ ip route get 192.168.56.102
 
 Systems start at a fixed TTL (64 for Linux and Unix, 128 for Windows, 255 for many network devices) and each router subtracts one. On the same subnet there are no routers, so the observed value equals the starting value.
 
-TODO: say why TTL could not tell the two victims apart, and compare this with Challenge 17.
+TTL could not tell the two victims apart because Linux has started every packet at a TTL of 64 for many years, so an old kernel and a new one look the same. Metasploitable runs Linux 2.6 from around 2008, while Victim 2 runs kernel 7.2.15 from 2026, yet both replied with exactly 64. Because there is no router between Kali and the victims, the value was not reduced on the way, so 64 is the real starting value and points only to the Linux or Unix family. Challenge 17 went further: Nmap's OS detection looks at many TCP/IP details, not just one number, so it could tell the hosts apart and placed Metasploitable at Linux 2.6.9 to 2.6.33 (97%). However, it guessed Linux 4.15 to 5.19 (94%) for Victim 2, which was wrong, because SNMP and NTP showed the real kernel was 7.2.15. TTL is a quick first clue, but the exact version needs more evidence, ideally from more than one source.
 
 **Limitations:** Identifies a family, not a version. The default can be changed with one setting, and ICMP may be blocked, as it often is on Windows.
 
@@ -675,7 +687,7 @@ objectClass: organization
 
 `-x` with no `-D` is an anonymous bind. The first query asks the server for its base DN, so it does not have to be guessed. The same request to the domain controller is the control.
 
-TODO: say why the description and group of `svc_backup` matter, and what the domain controller's refusal shows.
+The description and group of svc_backup matter because together they tell an attacker exactly which account to target. The description says it "runs the nightly NFS backup", so it is a service account that probably has wide access to files, and its membership of it-admins suggests it also has extra rights. Anyone on the network could read this without a password, and Challenge 21 later confirmed the risk, because the same account is a Domain Admin. The domain controller's refusal (Operation unavailable without authentication) shows that anonymous reading is a setting, not something LDAP must allow. The same request was answered by one server and refused by the other, so the OpenLDAP server could be protected simply by turning off anonymous binds and keeping account details out of the description field.
 
 **Limitations:** An empty result can mean a wrong base DN instead of a blocked bind. Anonymous users may see fewer attributes than authenticated ones.
 
@@ -739,7 +751,7 @@ $ (sleep 3; for c in 'HELO lab.local' 'VRFY root' 'VRFY msfadmin' 'VRFY nosuchus
 
 What matters is the **difference** between replies. Formally, 252 means "cannot verify", but if real names get 252 and an invented name gets 550, the server still reveals who exists.
 
-TODO: say what the difference between 252 and 550 gives away, even though the handout treats 252 as hardened.
+The difference between the two codes gives away which usernames exist. On its own, 252 means "cannot verify this user", which is why the handout treats it as a hardened reply. But this server answered 252 for the real users root and msfadmin and 550 User unknown for the invented nosuchuser123, so comparing the replies separates real accounts from fake ones. An attacker could check a long list of names this way without logging in, and then aim password guessing only at accounts that are known to exist. The comparison with an invented user is what revealed this, and a properly hardened server would give the same reply for every name, or refuse VRFY completely (disable_vrfy_command = yes in Postfix).
 
 **Limitations:** Only tests the names supplied. Servers with a catch-all address accept every name. EXPN is often disabled on its own.
 
@@ -809,7 +821,7 @@ leapsec="1970-01-01T00:00Z", expire="1970-01-01T00:00Z", mintc=0
 
 `*` marks the selected peer, `st` is distance from a reference clock, and `reach` is octal: 377 means the last eight polls all succeeded.
 
-TODO: say what reach 377 and 217 mean, and why leaking the kernel version is a problem.
+The reach value is written in octal and records whether each of the last eight time checks got a reply. 377 in octal is 11111111 in binary, so the last eight checks all worked, while 217 is 10001111, so three of the last eight failed, probably because that server was slow or briefly unreachable. Victim 2 still kept good time because it had selected 47.254.196.78 (marked *) and had other good servers to fall back on. Leaking the kernel version (7.2.15+kali-amd64) and the software version (ntpsec-1.2.5) is a problem because an attacker can look up known vulnerabilities for those exact versions without scanning or guessing. It was also more accurate than Nmap's guess in Challenge 17, which shows how much a service can reveal when it answers remote queries. Adding restrict default noquery would stop this while still letting the server keep time.
 
 **Limitations:** Most modern servers refuse remote `ntpq` queries. Peers may show reach 0 if the network blocks UDP 123.
 
@@ -870,7 +882,7 @@ $ (sleep 3; printf 'QUIT\r\n'; sleep 1) | nc -nv -w 6 192.168.56.102 2121
 
 The server sends a 220 line before any login. An exact version can be compared with public vulnerability records.
 
-TODO: look up vsftpd 2.3.4 on nvd.nist.gov, name the CVE you find, and say why a banner alone is not proof.
+NVD links vsftpd 2.3.4 to CVE-2011-2523. According to the record, vsftpd 2.3.4 downloaded between 20110630 and 20110703 contains a backdoor which opens a shell on port 6200/tcp. NVD rates it 9.8 Critical with CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H. The banner alone does not prove that this server is vulnerable. Only copies downloaded during those four days contained the backdoor, so a server can run 2.3.4 safely, and a banner can also be edited or faked. Distributions sometimes fix problems without changing the version number too. I did not test or exploit the backdoor, so this is a lead for further checking rather than a confirmed finding. The second FTP service, ProFTPD 1.3.1, is also outdated and should be checked the same way
 
 **Limitations:** Banners can be edited or faked, and distributions patch software without changing the version. A version match is a lead, not proof of a vulnerability.
 
@@ -935,7 +947,7 @@ drwxr-xr-x    2 0        65534        4096 Mar 17  2010 ..
 
 Code 230 means the login worked. An empty directory is still a finding, because the access itself is the weakness.
 
-TODO: say why an empty folder is still a finding, and what would change if it became writable.
+An empty folder is still a finding because the weakness is the access itself, not what happens to be stored there today. The server accepted the username anonymous with code 230, so anyone on the network can log in without an account, and any file an administrator later places in that folder would be readable by everyone. FTP also sends logins and files in clear text, so even normal users of this service are exposed. If the folder became writable, the risk would grow: strangers could upload files, for example to store illegal or malicious content on the company's server, fill up the disk, or replace files that other users download and trust. I did not try to upload anything, so write access was not tested. The fix is to set anonymous_enable=NO, or to replace FTP with SFTP.
 
 **Limitations:** Upload was not attempted, so write access is unknown. Only the anonymous user's view is visible.
 
@@ -1029,7 +1041,7 @@ Host is up (0.00084s latency).
 
 The scripts use a null session: an SMB connection with an empty username and password.
 
-TODO: compare the empty user list with the 35 users in Challenge 12. What does this teach you about trusting one tool?.
+Nmap's smb-enum-users script returned no users on port 445 or 139, but enum4linux listed 35 users from the same server in Challenge 12. The server clearly did expose its users, so the empty Nmap result was a limit of that script, not a sign of protection. The two tools ask for the list in different ways, and enum4linux also tries account numbers one by one (RID cycling), which finds accounts that a simple listing misses. Nmap gave no error message, so an empty result could easily have been misread as "no users". This teaches me that one tool's empty result does not prove a system is secure, and that an important finding should be checked with a second tool. The same thing happened in Challenge 29, where Nmap found no SMTP users but smtp-user-enum found 8. The other SMB results were still serious: anonymous users had read and write access to the tmp share, and message signing was disabled.
 
 **Limitations:** Nmap gave no error message, so I cannot say why `smb-enum-users` returned nothing. The scripts depend on null sessions and SMB1, so patched systems return little.
 
@@ -1122,7 +1134,7 @@ Looking up status of 192.168.56.102
 
 It combines `smbclient`, `rpcclient`, `net` and `nmblookup`, and cycles through RIDs to find accounts that a normal listing hides.
 
-TODO: say how a list of usernames and a minimum password length of 0 work together for an attacker.
+A list of usernames and a minimum password length of 0 work together because they remove the two hardest parts of guessing a login. Normally an attacker has to guess both the username and the password, but the null session gave away 35 real accounts, including root, msfadmin, postgres and service, without any password. The password policy (min_password_length: 0, with no complexity rules) then means accounts may have very short or even blank passwords, so the attacker only needs to try a small number of weak passwords against names that are already known to exist. Service accounts such as postgres and mysql are especially at risk, because they are often left with default passwords. I did not try to guess any passwords. The fix is to block null sessions (restrict anonymous = 2), set a minimum password length of at least 12 characters, and add an account lockout after several failed attempts.
 
 **Limitations:** `enum4linux` stopped responding at the password policy step and was ended after 300 seconds, so I used `rpcclient` for that part. This is Samba's policy and may differ from the rules for Linux logins. No passwords were guessed.
 
@@ -1203,7 +1215,7 @@ Nmap done: 1 IP address (1 host up) scanned in 2.32 seconds
 
 The part after the path is the access list. `*` means any host.
 
-TODO: say what someone could read or change with access to the whole disk, and why you rate this the most serious finding.
+Access to the whole disk would let someone read almost any file on the server, including configuration files, user home folders, application data and stored password hashes. Nmap reported that the export allows Modify and Delete access, so an attacker might also be able to change system files, plant their own files or delete data, which could lead to a full takeover of the machine. I rate this the most serious finding because it needs no password, no exploit and no special tool: the export list (/ *) shows that the entire file system is offered to every host on the network. Most other findings only reveal information, while this one could give direct access to everything. I did not mount the share or change any file, so the real permissions, such as whether root_squash is set, were not confirmed. The fix is to export only the folders that are needed, to named hosts only, with root_squash turned on, and never to export /.
 
 **Limitations:** The access rights are those reported by Nmap. I did not mount the share or change any file, so root-level access was not confirmed.
 
@@ -1296,7 +1308,7 @@ PORT    STATE SERVICE
 
 Nmap tries `public` by default. Two tools giving the same answer makes the finding stronger.
 
-TODO: say what could leak if an administrator typed a password into a command, and what the uptime check proves.
+If an administrator typed a password into a command, for example to start a database or a backup script, that password would appear in the process's command-line options. Nmap's snmp-processes script showed these options for every running program, such as slapd -h ldap://192.168.56.20:389/ -u openldap, so anyone who knew the community string public could read the password without logging in. I found no passwords in this output, but the risk is real because many scripts pass passwords this way. The output also leaked a logged-in user (login -- kali), the Windows domain name CORP and the fact that the machine is a VirtualBox VM. The uptime check proves that both tools read live data from the same machine: uptime was 3 min 42 s in Challenge 4 and 7 min 21 s here, which matches the time between the two tests. The fix is the same as Challenge 4: replace public with SNMPv3, and never put passwords on a command line.
 
 **Limitations:** UDP scans may show `open|filtered` when nothing replies. Output depends on the community string having full read access.
 
@@ -1387,7 +1399,7 @@ $ dnsrecon -d vuln.lab -n 192.168.56.20 -t axfr
 
 AXFR exists so that secondary servers can copy a zone. If anyone can request it, the full host list leaks in one query.
 
-TODO: say what `vpn`, `backup` and `dev-hidden` tell an attacker, and why IPv6 needs the same restriction.
+The host names tell an attacker what each machine does before any scanning, so they show where to look first. vpn points to the remote-access gateway, which is a common way into a network. backup points to a server that probably holds copies of important data, which links to the svc_backup account and the NFS backup found in other challenges. dev-hidden points to 192.168.56.77, an address that appeared in no other challenge, and its name suggests a development system that nobody meant to be found, and that may be less protected than the main servers. One query revealed all of this, because anyone can request a full copy of the zone. dnsrecon showed that the transfer also worked over IPv6 (fd00:56::20), so blocking zone transfers on IPv4 alone would leave the same host list available. The fix is to allow transfers only to named secondary servers, protect them with TSIG keys, and apply the same rule on every address the DNS server listens on.
 
 **Limitations:** The zone was left open on purpose for this lab. DNS proves only that a name exists; I did not check whether a host is running at `192.168.56.77`. The failed `corp.lab` transfer does not say why it failed.
 
@@ -1483,7 +1495,13 @@ Nmap done: 1 IP address (1 host up) scanned in 14.05 seconds
 
 Nmap sends probes and matches replies against a signature database, so it can correct a wrong guess based on port number alone.
 
-TODO: choose the three services you would patch or remove first, and explain why.
+The three services I would patch or remove first are:
+
+1. Port 1524, labelled "Metasploitable root shell". A service that may give administrator access with no login should never exist, so I would remove it immediately and find out how it was installed. I did not connect to it, so the label is unconfirmed.
+2. vsftpd 2.3.4 on port 21. This version is linked to CVE-2011-2523 (Challenge 9), rated 9.8 Critical, and the server also allows anonymous logins (Challenge 10). I would upgrade it, or replace FTP with SFTP.
+3. Samba 3.0.20 on ports 139 and 445. It is very old, gave away 35 users and a weak password policy without a password (Challenges 11 and 12), and allows anonymous write access to the tmp share. I would upgrade it, block null sessions and require message signing.
+
+Next on the list would be Telnet (23) and the r services (512 to 514), which send logins in clear text and should be replaced with SSH. Version detection only shows what the services report about themselves, so each version should be confirmed before it is treated as vulnerable.
 
 **Limitations:** Distributions backport fixes, so an old version may be patched. Covers the 1,000 default TCP ports only.
 
@@ -1576,7 +1594,7 @@ TCP/IP fingerprint:
 
 Nmap compares replies to crafted packets with known fingerprints. Percentages appear only when there is no exact match.
 
-TODO: say what you learned about accuracy percentages from the wrong guess for Victim 2.
+The wrong guess for Victim 2 taught me that an accuracy percentage shows how closely the host matches a fingerprint in Nmap's database, not how likely the guess is to be correct. Nmap was 94% sure that Victim 2 ran Linux 4.15 to 5.19, but SNMP (Challenge 4) and NTP (Challenge 8) both showed the real kernel was 7.2.15. The kernel is newer than the fingerprints Nmap knows, so it picked the closest match it had, and that match was wrong. Nmap also said No exact OS matches for both hosts, which is a sign that the percentages should be treated with caution. For Metasploitable, the 97% guess of Linux 2.6 agreed with the TCP window size in Challenge 24, and Zenmap on Windows gave the same range, so that result is more trustworthy because several sources agree. OS detection is a useful estimate, but a service that reports its own version, or agreement between independent sources, is stronger evidence than a high percentage.
 
 **Limitations:** Needs at least one open and one closed port for a good result. Virtual machines and firewalls can distort it. It usually gives a kernel range, not an exact version.
 
@@ -1652,7 +1670,7 @@ finger: connect: Connection refused
 
 `finger @host` lists current sessions, while `finger user@host` shows one account even when that user is logged out.
 
-TODO: say why a service account should not have a login shell, and how Challenge 14 contradicts `No one logged on`.
+A service account should not have a login shell because it only needs to run its task, such as the nightly backup, not let a person sign in. Finger showed that svc_backup has /bin/bash, so if its password were guessed or stolen, an attacker could log in interactively and run any command with that account's rights. This is especially serious because Challenge 21 showed that svc_backup is a Domain Admin. Its shell should be set to /usr/sbin/nologin. Finger also contradicted Challenge 14: it said No one logged on, but SNMP showed the process login -- kali, which means a user was signed in at the console. Finger relies on the system's login records, which can be missing or out of date, so its answer cannot be trusted on its own. Finger also gave away usernames, full names and home folders to anyone who asked, so the service should be removed and port 79 blocked.
 
 **Limitations:** `No one logged on` does not mean there are no accounts. Finger is rare today, so it was enabled on purpose for this lab.
 
@@ -1728,7 +1746,7 @@ $ rpcinfo -p 192.168.56.102
 
 The portmapper on port 111 tells clients where each RPC service listens, including services on changing high ports.
 
-TODO: explain how this result leads to Challenge 13.
+The portmapper on port 111 works like a directory for RPC services: it tells clients which port each program is listening on. This result listed nfs on port 2049 and mountd on TCP port 40130, which together mean the server is sharing folders over NFS. mountd is the program that hands out the list of exported folders, so its presence was the reason to run showmount -e in Challenge 13, which revealed that the entire disk (/) is shared with every host. Without rpcinfo, the changing high ports used by mountd, nlockmgr (51288) and status (51516) would be easy to miss, and the full scan in Challenge 26 found exactly these three ports, so the two results agree. The portmapper itself is only a pointer, but it led directly to the most serious finding in the lab. Port 111 should be blocked from untrusted networks, and RPC services that are not needed should be disabled.
 
 **Limitations:** Shows registered programs, not whether a firewall lets you reach them.
 
@@ -1809,7 +1827,7 @@ www.vuln.lab.                -> vuln.lab.
 
 To prove that a name does not exist, NSEC names the next one that does. Following each "next name" back to the start lists the whole zone, **even if zone transfers are blocked**.
 
-TODO: say why blocking zone transfers alone would not hide these names.
+Blocking zone transfers alone would not hide these names because NSEC records give the same list in a different way. DNSSEC uses NSEC to prove that a name does not exist, and each NSEC record does this by naming the next real name in the zone, so starting from vuln.lab and following each "next name" walks through every host until the chain returns to the start. My walk found the same 7 names as the zone transfer in Challenge 15, including dev-hidden, and the manual walk with dig matched Nmap's dns-nsec-enum result exactly. An administrator who blocks AXFR but keeps plain NSEC would therefore believe the host list is hidden when it is not. NSEC3 makes this harder by storing hashed names instead of real ones, although weak names can still be guessed offline. The better lesson is not to rely on secret host names for security at all, and to protect each system as if its name were known.
 
 **Limitations:** Does not work on zones that use NSEC3, which hashes names (although they can still be guessed offline).
 
@@ -1904,7 +1922,7 @@ cn: Performance Log Users
 
 By default any authenticated domain user can read most of the directory, so one weak account is enough to find every high-value target.
 
-TODO: say why a backup account in Domain Admins is dangerous, and what rights it should have instead.
+A backup account in Domain Admins is dangerous because Domain Admins have full control of every computer and account in the domain, so anyone who gets that one password controls the whole network. Service accounts are common targets: their passwords are often stored in scripts or scheduled tasks, rarely changed, and the account runs unattended, so misuse may go unnoticed. svc_backup makes this worse, because Challenges 4, 6 and 18 showed its name, its job and its login shell to anyone on the network, and this challenge showed that an ordinary user (student) could list the Domain Admins group. Instead, it should follow least privilege and have only the rights its job needs: membership of Backup Operators, or read access to just the folders it backs up, with no interactive logon. A group Managed Service Account (gMSA) would be even better, because Windows changes its long password automatically. Its activity should also be monitored, so that a backup account doing anything other than backups raises an alert.
 
 **Limitations:** The credentials were created for the lab. By default the domain controller rejected an unencrypted login (`Strong(er) authentication required`), so I turned that protection off to let `windapsearch` use plain LDAP. It is Samba AD, so some attributes differ from Windows Server.
 
@@ -1986,7 +2004,7 @@ Seen in one source only: **AD** `administrator`; **SMB** `backup`, `bin`, `bind`
 
 One source can be wrong or out of date. Agreement between independent protocols raises confidence. Each cell gives the challenge that proves it.
 
-TODO: say why you would protect `svc_backup` first.
+I would protect svc_backup first because it is the only account that is both widely exposed and highly privileged. It appeared in four separate sources: SNMP gave its name as the system contact, LDAP showed that it runs the nightly NFS backup and belongs to it-admins, Finger showed that it has a login shell, and Active Directory confirmed that it is a Domain Admin. An attacker would not need to guess which account matters, because the network names it repeatedly. Other accounts such as root and msfadmin were also confirmed by more than one source, but they only affect Metasploitable, while svc_backup could give control of the whole domain. A matching name in different systems does not prove that they share one password, and I did not test any logins. Protecting it means removing it from Domain Admins, giving it a long unique password or a managed service account, removing its login shell, and hiding its name from SNMP and anonymous LDAP.
 
 **Limitations:** Sources cover three logical hosts, so a shared name does **not** prove it is the same account or password. No login was attempted to test this. The accounts on Victim 2 were created for the lab.
 
@@ -2086,7 +2104,7 @@ $ dig www.wikipedia.org @192.168.56.20 +norecurse
 
 `+norecurse` clears the RD flag, which tells the server to answer only from what it already holds. An answer therefore means somebody asked for that name recently. The falling TTL confirms that it came from cache, and original TTL minus remaining TTL gives the time since the lookup.
 
-TODO: explain the snooping logic in your own words, then say what an attacker could learn about a company this way.
+A DNS server keeps the answers it looks up in a cache for a while, so it can reply faster next time. The +norecurse option tells the server to answer only from what it already holds, without looking anything up. If it returns an answer, somebody must have asked for that name recently, and if it returns nothing, nobody has. My test showed this clearly: www.wikipedia.org returned ANSWER: 0 before anyone asked, and ANSWER: 2 after a normal lookup. Six seconds later, the TTLs had fallen from 86400 to 86394 and from 7 to 1, which proves the answer came from the cache. An attacker who can query a company's DNS server this way could learn which websites and services its staff use, such as a particular bank, antivirus vendor, cloud provider or partner company, without ever touching their computers. That information could help in planning a targeted phishing email. The fix is to allow recursion and cache queries only from internal clients.
 
 **Limitations:** I made the lookup myself. On a real network this shows that somebody asked, but not who. Shared and anycast resolvers blur this further.
 
@@ -2163,7 +2181,7 @@ frame.number	ip.src	ip.ttl	tcp.window_size_value	tcp.options.mss_val	tcp.options
 
 Linux 2.6 sizes its first window as four segments. With TCP timestamps a segment carries 1,448 bytes (4 x 1448 = 5792); without them it carries 1,460 (4 x 1460 = 5840). So curl and an Nmap SYN scan can show different windows from the **same** host.
 
-TODO: explain why one host showed two window sizes, and what TTL and window size together say about the OS.
+The same host showed two window sizes because Linux 2.6 sets its first window to four times the amount of data one packet can carry, and that amount depends on the options the client asks for. curl asked for TCP timestamps, which use 12 bytes of each packet, so each packet carried 1,448 bytes and the window was 4 × 1,448 = 5,792. Nmap's SYN scan did not use timestamps, so each packet carried the full 1,460 bytes and the window was 4 × 1,460 = 5,840, the value the handout expects. Both replies had TTL 64, which points to Linux or Unix, and the window of four full segments is typical of older Linux 2.6 kernels. Together, these values agree with Nmap's guess of Linux 2.6.9 to 2.6.33 in Challenge 17. This shows that a single packet value should not be read alone: window size depends on the client and on kernel tuning, so it is only reliable when read together with TTL, MSS and the TCP options.
 
 **Limitations:** Window size depends on the client's options and on kernel tuning, so it must be read together with TTL and MSS.
 
@@ -2259,7 +2277,7 @@ Starting ike-scan 1.9.6 with 1 hosts (http://www.nta-monitor.com/tools/ike-scan/
 
 `Handshake returned` means that the gateway accepted the proposal and shows the settings it chose. `INVALID_MAJOR_VERSION` means that a VPN is there but does not speak that version of IKE.
 
-TODO: say which setting is the weakest and why, and why refusing IKEv1 is a good thing.
+The weakest setting is the key exchange, Diffie-Hellman group 2 (modp1024). The two ends of the VPN use it to agree on the secret keys that protect the tunnel, and 1,024-bit groups are now considered too small, so a well-funded attacker who records the traffic might one day recover those keys. Strong AES-256 encryption does not make up for this, because the encryption is only as safe as the key exchange that created its keys. HMAC-SHA1 is also old, though less urgent. Refusing IKEv1 is a good thing because IKEv1 is older and more complex, and its pre-shared-key mode can leak information that helps attackers test password guesses offline. Every IKEv1 test, including the RSA test, returned INVALID_MAJOR_VERSION, which shows that the gateway only speaks IKEv2. The fix is to remove group 2 and use group 14 or higher, or elliptic-curve groups, with SHA-256 and certificates instead of a pre-shared key.
 
 **Limitations:** An IKEv2 first reply does not show whether the VPN uses a pre-shared key or certificates. This one uses a pre-shared key, which I know only because I built it. It was first configured for IKEv1 and changed to IKEv2 when that was refused. No key was attacked.
 
@@ -2386,7 +2404,16 @@ PORT      STATE SERVICE     VERSION
 
 Scanning all 65,535 TCP ports finds services on unusual ports that the default scans skip. Two labels also needed checking. Nmap reported `Anonymous bind OK` on the domain controller, but Challenge 6 showed that anonymous searches are refused. It also reported `Microsoft Windows RPC`, although the host is Samba on Linux.
 
-TODO: write a five-line profile of Victim 1 with its role and three weakest points, then say why the UDP scan was worth doing.
+**Profile of Victim 1 (Metasploitable 2, 192.168.56.102)**
+
+|---|---|
+|**What it is**|	An old Ubuntu server running Linux 2.6, with 30 open TCP ports|
+|**Role**|	An all-in-one server: file sharing (FTP, SMB, NFS), web (Apache, Tomcat), mail (Postfix), DNS and two databases|
+|**Weakest point 1**|	NFS shares the whole disk (/) with every host (Challenge 13)|
+|**Weakest point 2**|	Port 1524 is labelled as a root shell, and vsftpd 2.3.4 is linked to CVE-2011-2523 (Challenges 9 and 16)|
+|**Weakest point 3**|	Samba lists 35 users without a password and has no password rules (Challenge 12)|
+
+The UDP scan was worth doing because some important services only use UDP, so TCP scans cannot see them. On Victim 2, it found NTP (123), SNMP (161) and the IKE VPN (500), and none of these appeared in any TCP scan, even though SNMP gave away the most useful username in the lab. On Victim 1, it confirmed DNS, RPC and NetBIOS. UDP scanning is slow and many ports show open|filtered because they do not reply, so I only counted ports that clearly answered as open.
 
 **Limitations:** Only Victim 1 was scanned on all TCP ports. UDP covered 30 ports because it is slow. I did not connect to port 1524, so the "root shell" label is unconfirmed.
 
@@ -2475,7 +2502,7 @@ OS:6B236E29%P=x86_64-pc-linux-gnu)S1(P=6000{4}280640XX{32}0016a4ff1b495256
 
 `ff02::1` reaches every IPv6 node on the link. A link-local `fe80::` address exists even when nobody configured IPv6. The neighbour table links it to the IPv4 host by MAC address.
 
-TODO: say what an IPv4-only firewall would miss, and what the IPv6 address reveals about the hardware.
+An IPv4-only firewall would miss the four services that Metasploitable offers over IPv6: SSH (22), DNS (53), ProFTPD (2121) and the PostgreSQL database (5432). Rules written only for IPv4 addresses do not apply to IPv6 traffic, so these services would stay reachable even if the administrator believed they were blocked. IPv6 is also easy to overlook because the link-local fe80:: address is created automatically, even when nobody has configured IPv6. The address fe80::a00:27ff:feba:d448 reveals the hardware because it was built from the network card's MAC address, 08:00:27:ba:d4:48, using the EUI-64 method: the MAC is split in half, ff:fe is inserted in the middle, and one bit of the first byte is flipped (08 becomes 0a). The first part, 08:00:27, belongs to VirtualBox network cards, so the address alone shows that the host is a VirtualBox VM. The fix is to apply the same firewall rules to IPv6, or to disable IPv6 where it is not used.
 
 **Limitations:** Link-local addresses work only on the same segment. Nmap has fewer IPv6 fingerprints, so OS guesses are weaker.
 
@@ -2539,7 +2566,7 @@ $ ntptrace 192.168.56.20
 
 Each hop is one stratum further from the reference clock. Kali was set to sync from Victim 2, so the chain has at least two visible hops.
 
-TODO: say what each hop tells you, and why the trace probably stopped.
+Each hop is one step further from the reference clock, so its stratum number goes down by one. Kali (stratum 4) gets its time from Victim 2 (stratum 3), which shows that Victim 2 acts as the time server for the lab network. Victim 2 in turn uses 47.254.196.78 (stratum 2), an internet time server seen as its reference ID in Challenge 8, which itself is synchronised to a stratum 1 server with a direct reference clock such as GPS. The trace shows how time flows through the network and which machine others depend on, so an attacker would learn that disturbing Victim 2's time would affect every client below it. The trace probably stopped at Victim 2 because public time servers usually ignore the control queries that ntptrace sends, to protect themselves from abuse. The output does not say why it stopped, so this is the most likely reason rather than a confirmed one. The fix is to restrict these queries with noquery and to use authenticated time (NTS) so clients can trust their source.
 
 **Limitations:** Public servers commonly ignore these queries, which is the likely reason the trace stopped, but the output does not confirm it.
 
@@ -2627,7 +2654,7 @@ MAC Address: 08:00:27:BA:D4:48 (Oracle VirtualBox virtual NIC)
 
 An open relay forwards mail for strangers and is abused for spam and phishing. The word list includes an invented name to catch false positives.
 
-TODO: use your manual test in Challenge 7 to decide which tool was right.
+My manual test in Challenge 7 shows that smtp-user-enum was right and Nmap's smtp-enum-users script was wrong. When I typed the commands myself, the server answered 252 for the real users root and msfadmin and 550 User unknown for the invented nosuchuser123, which proves that it does reveal which accounts exist. smtp-user-enum found the same pattern: it confirmed 8 of the 10 names, including root and msfadmin, and did not confirm the invented user, so it gave no false positive. Nmap reported no accounts at all, probably because it expects a 250 reply and did not count 252 as a match. This is the same lesson as Challenge 11: an empty result from one tool does not prove a system is secure, and a simple manual test is the best way to decide between tools that disagree. The open relay test was a good result, because the server refused to forward mail for outsiders.
 
 **Limitations:** Only finds names in the word list. Scripts may misread a server's reply codes, which is why the manual test matters.
 
@@ -2691,7 +2718,11 @@ Host: kali | 2026-12-17 13:58:03 +0800
 
 Each result is decided by a pattern match on the saved raw output, and links to the file that proves it.
 
-TODO: describe the attack path these findings suggest together. Say clearly that you did not carry it out.
+Taken together, the findings suggest a path from no access at all to control of the domain. First, an attacker could map the network without any password: the DNS zone transfer and NSEC walk name every host, SNMP and the full port scans show which services run where, and SNMP points to svc_backup as an account worth targeting. Second, they could build a list of real usernames from SMB, SMTP, LDAP and Finger, and Samba's empty password policy suggests some of those passwords may be weak. Third, the weaknesses on Metasploitable, such as the NFS export of the whole disk and the outdated services, could give a foothold on that host. Finally, because svc_backup is a Domain Admin, getting its password from anywhere would give control of the whole domain.
+
+I did not carry out any of these steps. No password was guessed, no share was mounted, and no exploit was run. This path is only my reading of the enumeration results.
+
+The path can be broken at several points, and the most effective fixes are the ones that cut it earliest: restrict zone transfers and SNMP to stop the mapping, block anonymous SMB, LDAP and Finger to stop the username list, remove the NFS export of /, and take svc_backup out of Domain Admins so that one stolen password cannot reach the whole domain.
 
 **Limitations:** Two victims were used because Metasploitable 2 does not offer every service, and Victim 2 was misconfigured on purpose. The handout lists 11 categories but scores out of 13, so RPC and Finger were added.
 
@@ -2720,7 +2751,7 @@ TODO: describe the attack path these findings suggest together. Say clearly that
 
 ## Conclusion
 
-TODO: write one paragraph. Ideas: which technique told you most; how one result led to the next; and why you should check with a second tool (Nmap missed users in Challenges 11 and 29, and guessed the wrong kernel in Challenge 17).
+This lab showed that enumeration is a chain, where each result points to the next step. The technique that told me most was SNMP with the default public string, because one query revealed the operating system, the network cards, a real username and every running service, which then guided the LDAP, DNS, NTP, Finger, VPN and Active Directory challenges. Other results linked in the same way: the NetBIOS <20> suffix led to SMB, rpcinfo led to the NFS export of the whole disk, and the name svc_backup kept appearing until Active Directory showed that it was a Domain Admin. The most important lesson was not to trust a single tool. Nmap listed no users in Challenges 11 and 29, while enum4linux found 35 and smtp-user-enum found 8, and in Challenge 17 Nmap was 94% sure of a kernel version that SNMP and NTP proved wrong. Checking each important finding with a second tool, a manual test or a control test made my results more reliable, and showed me that an empty or confident answer can still be wrong.
 
 ## References
 
