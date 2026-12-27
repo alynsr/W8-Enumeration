@@ -2406,8 +2406,9 @@ Scanning all 65,535 TCP ports finds services on unusual ports that the default s
 
 **Profile of Victim 1 (Metasploitable 2, 192.168.56.102)**
 
-|---|---|
+
 |**What it is**|	An old Ubuntu server running Linux 2.6, with 30 open TCP ports|
+|---|---|
 |**Role**|	An all-in-one server: file sharing (FTP, SMB, NFS), web (Apache, Tomcat), mail (Postfix), DNS and two databases|
 |**Weakest point 1**|	NFS shares the whole disk (/) with every host (Challenge 13)|
 |**Weakest point 2**|	Port 1524 is labelled as a root shell, and vsftpd 2.3.4 is linked to CVE-2011-2523 (Challenges 9 and 16)|
